@@ -14,6 +14,7 @@ const glue = require('./core/glue');
 const { Commentator } = require('./core/commentary');
 const { Achievements, streakOf } = require('./core/achievements');
 const i18n = require('./core/i18n');
+const { LOCALES } = require('./core/locales');
 const { workLine } = require('./core/summary');
 const { BeachBall } = require('./core/ball');
 const { keepPresses } = require('./core/presses');
@@ -77,7 +78,7 @@ const tr = (k) => strings[k] || k;
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const rand = (a, b) => a + Math.random() * (b - a);
-const fmt = (sec) => { sec = Math.max(0, Math.round(sec)); const m = Math.floor(sec / 60); const s = sec % 60; return m ? `${m}${lang === 'ru' ? ' мин ' : 'm '}${s}${lang === 'ru' ? ' с' : 's'}` : `${s}${lang === 'ru' ? ' с' : 's'}`; };
+const fmt = (sec) => { sec = Math.max(0, Math.round(sec)); const m = Math.floor(sec / 60); const s = sec % 60; return m ? `${m}${tr('unitMin')} ${s}${tr('unitSec')}` : `${s}${tr('unitSec')}`; };
 
 // ---------------------------------------------------------------- assets
 function mergeCosmetics(base, extra) {
@@ -95,7 +96,9 @@ function loadAssets() {
   }
   let userSprite = null; try { userSprite = readJson(path.join(HOME, 'sprite.json')); } catch (_) {}
   let userCos = null; try { userCos = readJson(path.join(HOME, 'cosmetics.json')); } catch (_) {}
-  cosmetics = mergeCosmetics(readJson(path.join(__dirname, 'sprites', 'cosmetics.json')), userCos);
+  const builtIn = readJson(path.join(__dirname, 'sprites', 'cosmetics.json'));
+  for (const [code, l] of Object.entries(LOCALES)) for (const [group, names] of Object.entries(l.cosmetics)) for (const [id, name] of Object.entries(names)) { const item = (builtIn[group] || {})[id]; if (item) (item.name = item.name || {})[code] = name; }
+  cosmetics = mergeCosmetics(builtIn, userCos);
   return { sprite: userSprite || sprite, anims, cosmetics };
 }
 const animDur = (n) => (assets && assets.anims[n] && assets.anims[n].duration) || 0;
@@ -525,8 +528,8 @@ function menuTemplate() {
     { label: hidden ? tr('menuShow') : tr('menuHide'), click: () => setHidden(!hidden) },
     { label: tr('menuSleep'), click: () => brain.sleep() },
     { label: tr('menuTop'), type: 'checkbox', checked: !!config.get('alwaysOnTop'), click: (i) => { config.set('alwaysOnTop', i.checked); petWin.setAlwaysOnTop(i.checked, 'screen-saver'); } },
-    { label: 'Size', submenu: [3, 4, 5, 6].map((s) => ({ label: `x${s}`, type: 'radio', checked: config.get('scale') === s, click: () => setScale(s) })) },
-    { label: tr('menuLang'), submenu: [['auto', 'langAuto'], ['ru', 'langRu'], ['en', 'langEn']].map(([v, k]) => ({ label: tr(k), type: 'radio', checked: config.get('lang') === v, click: () => { if (config.get('lang') !== v) { config.set('lang', v); app.relaunch(); app.exit(0); } } })) },
+    { label: tr('menuSize'), submenu: [3, 4, 5, 6].map((s) => ({ label: `x${s}`, type: 'radio', checked: config.get('scale') === s, click: () => setScale(s) })) },
+    { label: tr('menuLang'), submenu: [['auto', tr('langAuto')], ['en', tr('langEn')], ['ru', tr('langRu')], ...Object.entries(LOCALES).map(([code, l]) => [code, l.name])].map(([v, label]) => ({ label, type: 'radio', checked: config.get('lang') === v, click: () => { if (config.get('lang') !== v) { config.set('lang', v); app.relaunch(); app.exit(0); } } })) },
     { label: tr('menuClearHistory'), click: () => { history = []; saveHistory(); pushHistory(); } },
     { type: 'separator' },
     { label: tr('menuQuit'), click: () => app.quit() },
@@ -649,7 +652,13 @@ function copyLast() {
 }
 // ---- jokes / tips (offline) and break reminders
 let phraseData = null;
-function phrases() { if (!phraseData) { try { phraseData = readJson(path.join(__dirname, 'data', 'phrases.json')); } catch (_) { phraseData = { ru: [], en: [], care: { ru: [], en: [] } }; } } return phraseData; }
+function phrases() {
+  if (!phraseData) {
+    try { phraseData = readJson(path.join(__dirname, 'data', 'phrases.json')); } catch (_) { phraseData = { ru: [], en: [], care: { ru: [], en: [] } }; }
+    for (const [code, l] of Object.entries(LOCALES)) { phraseData[code] = l.phrases; (phraseData.care = phraseData.care || {})[code] = l.care; }
+  }
+  return phraseData;
+}
 function pickPhrase() {
   const list = phrases()[lang] || phrases().en || []; if (!list.length) return null;
   let t; for (let i = 0; i < 8; i++) { t = list[Math.floor(Math.random() * list.length)]; if (!lastPhrases.includes(t)) break; }
@@ -965,7 +974,7 @@ app.whenReady().then(async () => {
   server = new PetServer({ home: HOME, brain, config, version: VERSION, cleanEnv: () => { const e = Object.assign({}, process.env); delete e.ELECTRON_RUN_AS_NODE; return e; } });
   try { await server.start(); } catch (e) { console.error('cannot start server', e); app.quit(); return; }
   assets = loadAssets(); loadHistory(); loadNotes(); loadStats(); loadAch();
-  try { comm = new Commentator({ lines: readJson(path.join(__dirname, 'data', 'comments.json')), lang }); } catch (e) { console.error('commentary off:', e.message); }
+  try { comm = new Commentator({ lines: Object.assign(readJson(path.join(__dirname, 'data', 'comments.json')), Object.fromEntries(Object.entries(LOCALES).map(([code, l]) => [code, l.comments]))), lang }); } catch (e) { console.error('commentary off:', e.message); }
   memes = new Memes({ home: HOME, fetchFn: async (url, o = {}) => net.fetch(url, { signal: AbortSignal.timeout(o.timeoutMs || 8000) }) });
   wireIpc();
   createPetWindow(); buildTray();

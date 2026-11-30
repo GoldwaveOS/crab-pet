@@ -1,9 +1,7 @@
 'use strict';
 (async function () {
   const K = await window.GameKit('chess', 'gChess'); const { T, $ } = K; const C = window.Chess; const CELL = 52;
-  const RU = /[а-я]/i.test(T.gameNew);
-  const L = RU ? { turn: 'Ваш ход (белые)', check: 'Шах! Ваш ход', pet: 'Краб думает…', mate: 'Мат! Вы победили 🎉', matedYou: 'Вам мат. Краб победил!', stale: 'Пат: ничья', d50: 'Ничья по правилу 50 ходов', ins: 'Ничья: мало фигур', petCheck: 'Краб объявил шах' }
-    : { turn: 'Your move (white)', check: 'Check! Your move', pet: 'The crab is thinking…', mate: 'Checkmate! You win 🎉', matedYou: 'Checkmate. The crab wins!', stale: 'Stalemate: draw', d50: 'Draw by the 50-move rule', ins: 'Draw: not enough pieces', petCheck: 'The crab gives check' };
+  const L = { turn: T.chessTurn, check: T.chessCheck, pet: T.chessPet, mate: T.chessMate, matedYou: T.chessMatedYou, stale: T.chessStale, d50: T.chess50, ins: T.chessIns, petCheck: T.chessPetCheck };
   const G = { K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟' };           // filled glyphs for both colours, tinted by CSS
   let s; let sel = -1; let last = []; let busy = false; let over = false; let level = 2; let moves = [];
   [[1, T.lvlEasy], [2, T.lvlNormal], [3, T.lvlHard]].forEach(([v, n]) => { const o = document.createElement('option'); o.value = v; o.textContent = n; $('level').appendChild(o); });

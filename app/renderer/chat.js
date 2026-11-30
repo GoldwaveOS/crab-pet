@@ -8,7 +8,7 @@
   let waitEl = null;
 
   function addMsg(kind, text) {
-    const el = document.createElement('div'); el.className = 'm ' + kind;
+    const el = document.createElement('div'); el.className = 'm ' + kind; el.dir = 'auto';
     const parts = String(text).split('```');
     parts.forEach((p, i) => {
       if (i % 2 === 1) { const pre = document.createElement('pre'); pre.textContent = p.replace(/^[^\n]*\n/, '').replace(/\n$/, ''); el.appendChild(pre); }

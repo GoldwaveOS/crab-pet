@@ -1,7 +1,7 @@
 'use strict';
 (async function () {
   const K = await window.GameKit('snake', 'gSnake'); const { T, $ } = K; const G = window.Snake; const CELL = 20;
-  const RU = /[а-я]/i.test(T.gameNew); const L = RU ? { help: 'Стрелки / WASD · пробел — пауза', score: 'Счёт', over: 'Конец игры. Enter — заново', pause: 'Пауза' } : { help: 'Arrows / WASD · space = pause', score: 'Score', over: 'Game over. Enter = again', pause: 'Paused' };
+  const L = { help: T.snakeHelp, score: T.snakeScore, over: T.snakeOver, pause: T.snakePause };
   $('new').textContent = T.gameNew;
   const ctx = $('sc').getContext('2d'); let s; let want = null; let timer = 0; let paused = false; let started = false;
   const speed = () => Math.max(65, 140 - s.score * 4);

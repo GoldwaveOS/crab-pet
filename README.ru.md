@@ -184,13 +184,17 @@ claude --dangerously-load-development-channels plugin:crab-pet@crab-pet-marketpl
 * **Позвать питомца** (меню или `petctl call`): прибегает к курсору.
 * **Закрепить на месте**: краб остаётся там, куда вы его поставили.
 * Кнопка копирования последнего ответа появляется на 12 секунд после ответа.
-* Язык интерфейса: авто, русский или английский. История окошка сохраняется между запусками.
+* Языки интерфейса: русский, английский, китайский, хинди, испанский, арабский и французский (пункт «Язык» в меню;
+  «авто» берёт язык Windows). Пять новых переведены Claude и не проверены носителями языка: исправления в
+  `app/locales/` приветствуются. В обычном чате распознавание ответа знает английские и русские кнопки; для другого
+  языка Claude Desktop выполните `node scripts/petctl.js uia-learn`.
+* История окошка сохраняется между запусками.
 
 ## Управление и настройка
 
 * Скилл `/crab-pet:pet` или `node scripts/petctl.js status|show|hide|sleep|say <текст>|emote <состояние>|quit`.
 * MCP-инструменты `pet_say` и `pet_emote`: Claude сам может показать пузырь или включить анимацию.
-* Настройки в `~/.claude-pet/config.json`: `scale` (3–6), `lang` (`auto|ru|en`), `chatTarget` (`code|chat`), `delivery`
+* Настройки в `~/.claude-pet/config.json`: `scale` (3–6), `lang` (`auto|ru|en|zh|hi|es|ar|fr`), `chatTarget` (`code|chat`), `delivery`
   (`auto|channel|resume`), `sleepAfterSec`, `trackCursor`, `trackWindows`, `alwaysOnTop`, `autostart`,
   `quitWhenNoSessions`, `showDoneBubble`, `desktopMode`, `chatDetect`, `chatStopRegex`, `nagPermission`, `nagAfterSec`.
 * Новые анимации добавляются JSON-файлами без кода: [docs/ANIMATIONS.md](docs/ANIMATIONS.md). Свой внешний вид краба:

@@ -182,13 +182,17 @@ Right-click → **Behaviour**:
 * **Call the pet** (menu or `petctl call`): it runs to your cursor.
 * **Pin in place**: the crab stays where you put it.
 * A copy-last-answer button appears for 12 seconds after an answer.
-* Interface language: auto, Russian or English. The input box history survives restarts.
+* Interface languages: English, Russian, Chinese, Hindi, Spanish, Arabic and French (*Language* in the menu; auto
+  follows Windows). The newer five were translated by Claude and not checked by native speakers: fixes are welcome in
+  `app/locales/`. In the regular chat, reply detection knows the English and Russian buttons; for another Claude Desktop
+  language run `node scripts/petctl.js uia-learn`.
+* The input box history survives restarts.
 
 ## Control and settings
 
 * The `/crab-pet:pet` skill, or `node scripts/petctl.js status|show|hide|sleep|say <text>|emote <state>|quit`.
 * MCP tools `pet_say` and `pet_emote`: Claude can show a bubble or play an animation.
-* Settings in `~/.claude-pet/config.json`: `scale` (3–6), `lang` (`auto|ru|en`), `chatTarget` (`code|chat`), `delivery`
+* Settings in `~/.claude-pet/config.json`: `scale` (3–6), `lang` (`auto|en|ru|zh|hi|es|ar|fr`), `chatTarget` (`code|chat`), `delivery`
   (`auto|channel|resume`), `sleepAfterSec`, `trackCursor`, `trackWindows`, `alwaysOnTop`, `autostart`,
   `quitWhenNoSessions`, `showDoneBubble`, `desktopMode`, `chatDetect`, `chatStopRegex`, `nagPermission`, `nagAfterSec`.
 * New animations are plain JSON files, no code: [docs/ANIMATIONS.md](docs/ANIMATIONS.md) (in Russian). Your own crab:

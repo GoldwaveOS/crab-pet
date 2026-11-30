@@ -6,7 +6,7 @@ const DEFAULTS = {
   scale: 5,               // pixel size of one sprite pixel on screen
   x: null, y: null,       // window position (null = bottom-right of primary display)
   alwaysOnTop: true,
-  lang: 'auto',           // auto | ru | en
+  lang: 'auto',           // auto | en | ru | zh | hi | es | ar | fr
   chatTarget: 'code',     // where the pet's input box writes: 'code' = Claude Code session, 'chat' = new regular chat in Claude Desktop
   delivery: 'auto',       // auto = live channel, fall back to `claude -p --resume`; channel | resume
   channelAckMs: 7000,     // how long to wait for the live session to react before falling back

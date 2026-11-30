@@ -303,6 +303,43 @@ function req(info, method, route, body, headers = {}) {
     show({ text: 'шутка' }); assert.deepStrictEqual(ready, { w: 210, h: 90 });
   });
 
+  console.log('languages');
+  const EXTRA = ['zh', 'hi', 'es', 'ar', 'fr'];
+  await test('every extra language has every text, with the same {placeholders}', () => {
+    const { LOCALES } = require('../app/core/locales'); const { T } = require('../app/core/i18n');
+    assert.deepStrictEqual(Object.keys(LOCALES), EXTRA);
+    assert.deepStrictEqual(Object.keys(T.ru).sort(), Object.keys(T.en).sort(), 'ru and en');
+    const marks = (s) => (s.match(/\{\w+\}/g) || []).sort().join();
+    const enP = JSON.parse(fs.readFileSync(path.join(ROOT, 'app', 'data', 'comments.json'), 'utf8')).en;
+    const cos = JSON.parse(fs.readFileSync(path.join(ROOT, 'app', 'sprites', 'cosmetics.json'), 'utf8'));
+    for (const [code, l] of Object.entries(LOCALES)) {
+      assert.ok(l.name, code + ' name');
+      assert.deepStrictEqual(Object.keys(l.ui).sort(), Object.keys(T.en).sort(), code + ' ui keys');
+      for (const [k, v] of Object.entries(l.ui)) { assert.ok(typeof v === 'string' && (v.trim() || !T.en[k].trim()), code + '.' + k); assert.strictEqual(marks(v), marks(T.en[k]), code + '.' + k + ' placeholders'); }
+      assert.ok(l.phrases.length >= 25 && new Set(l.phrases).size === l.phrases.length && l.phrases.every((x) => x.length > 5 && x.length < 220), code + ' phrases');
+      assert.ok(l.care.length >= 5, code + ' care');
+      assert.deepStrictEqual(Object.keys(l.comments).sort(), Object.keys(enP).sort(), code + ' comment categories');
+      for (const [c, list] of Object.entries(l.comments)) { assert.ok(list.length >= 2 && list.every((x) => x.length > 2 && x.length < 140), code + '.' + c); for (const x of list) assert.strictEqual(marks(x), marks(enP[c][0]), code + '.' + c + ' placeholders'); }
+      const { DEFS } = require('../app/core/achievements');
+      for (const d of DEFS) assert.ok(d.name[code] && d.desc[code], code + ' achievement ' + d.id);
+      for (const g of ['colors', 'hats', 'glasses', 'extras']) for (const id of Object.keys(cos[g])) assert.ok(l.cosmetics[g][id], code + ' cosmetics ' + id);
+      for (const k of ['files', 'commands', 'errors']) assert.ok(l.words[k].other, code + ' word ' + k);
+      const { workLine } = require('../app/core/summary'); const work = { files: 3, commands: 1, errors: 2 }; const line = workLine(code, work);
+      assert.ok(line.split(' · ').length === 3 && !line.includes('undefined') && line !== workLine('en', work), code + ': ' + line);
+    }
+  });
+  await test('automatic language follows the system, a choice wins, unknown falls back to English', () => {
+    const { pick } = require('../app/core/i18n');
+    assert.deepStrictEqual(['zh-CN', 'hi', 'es-ES', 'ar-SA', 'fr-FR', 'ru-RU', 'de-DE', ''].map((s) => pick('auto', s)), ['zh', 'hi', 'es', 'ar', 'fr', 'ru', 'en', 'en']);
+    assert.strictEqual(pick('fr', 'ru-RU'), 'fr'); assert.strictEqual(pick('xx', 'es'), 'es');
+  });
+  await test('windows take their texts from the table, not from a Russian-or-English switch', () => {
+    for (const f of fs.readdirSync(path.join(ROOT, 'app', 'renderer')).filter((x) => x.endsWith('.js') && x !== 'checkers.js')) {
+      const src = fs.readFileSync(path.join(ROOT, 'app', 'renderer', f), 'utf8'); assert.ok(!/[\u0430-\u044f]{3}|lang === 'ru'/i.test(src), f);
+    }
+    assert.ok(!/lang === 'ru'/.test(fs.readFileSync(path.join(ROOT, 'app', 'main.js'), 'utf8')), 'main.js');
+  });
+
   console.log('config');
   await test('new reminder / meme / friend frequencies; a saved copy of an old default is upgraded once, a user value is kept', () => {
     const dir = fs.mkdtempSync(path.join(tmp, 'cfg-'));

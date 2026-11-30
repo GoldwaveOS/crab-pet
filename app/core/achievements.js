@@ -16,6 +16,7 @@ const DEFS = [
   { id: 'friend', icon: '🦀', name: { ru: 'Друг в гостях', en: 'Friend visit' }, desc: { ru: 'К питомцу пришёл друг-краб', en: 'A friend crab dropped by' }, test: (c) => c.friends >= 1 },
   { id: 'night_owl', icon: '🦉', name: { ru: 'Сова', en: 'Night owl' }, desc: { ru: 'Задача Claude закончилась ночью', en: 'A Claude task finished at night' }, test: (c) => c.night >= 1 },
 ];
+for (const [code, l] of Object.entries(require('./locales').LOCALES)) for (const d of DEFS) { const text = l.achievements[d.id]; if (text) { d.name[code] = text[0]; d.desc[code] = text[1]; } }
 const COUNTERS = ['tasks', 'pomos', 'chessWin', 'chessHard', 'tttHardDraw', 'shipsWin', 'snakeBest', 'memes', 'notes', 'friends', 'night'];
 
 class Achievements {

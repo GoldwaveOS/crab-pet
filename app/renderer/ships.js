@@ -1,8 +1,7 @@
 'use strict';
 (async function () {
   const K = await window.GameKit('ships', 'gShips'); const { T, $ } = K; const S = window.Ships; const N = S.N;
-  const RU = /[а-я]/i.test(T.gameNew); const L = RU ? { mine: 'Ваш флот', enemy: 'Флот краба', shuffle: 'Перемешать', yours: 'Ваш выстрел — клик по полю краба', again: 'Попал! Стреляйте ещё', sunk: 'Потопил!', miss: 'Мимо. Ход краба', petHit: 'Краб попал…', petSunk: 'Краб потопил ваш корабль', petMiss: 'Краб промахнулся. Ваш ход' }
-    : { mine: 'Your fleet', enemy: "Crab's fleet", shuffle: 'Shuffle', yours: 'Your shot: click the crab\'s field', again: 'Hit! Shoot again', sunk: 'Sunk!', miss: "Miss. Crab's turn", petHit: 'The crab hits…', petSunk: 'The crab sank your ship', petMiss: 'The crab missed. Your turn' };
+  const L = { mine: T.shipsMine, enemy: T.shipsEnemy, shuffle: T.shipsShuffle, yours: T.shipsYours, again: T.shipsAgain, sunk: T.shipsSunk, miss: T.shipsMiss, petHit: T.shipsPetHit, petSunk: T.shipsPetSunk, petMiss: T.shipsPetMiss };
   $('hMine').textContent = L.mine; $('hEnemy').textContent = L.enemy; $('shuffle').textContent = L.shuffle; $('new').textContent = T.gameNew; $('lvlLabel').textContent = T.gameLevel;
   let level = 2; [[1, T.lvlEasy], [2, T.lvlNormal], [3, T.lvlHard]].forEach(([v, n]) => { const o = document.createElement('option'); o.value = v; o.textContent = n; $('level').appendChild(o); });
   try { level = Number(localStorage.getItem('pet.ships.level')) || 2; } catch (_) {} $('level').value = String(level);

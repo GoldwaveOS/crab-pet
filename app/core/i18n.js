@@ -1,6 +1,10 @@
 'use strict';
 const T = {
   en: {
+    menuSize: 'Size', unitMin: 'm', unitSec: 's', gameYourTurnPlain: 'Your move',
+    chessTurn: 'Your move (white)', chessCheck: 'Check! Your move', chessPet: 'The crab is thinking…', chessMate: 'Checkmate! You win 🎉', chessMatedYou: 'Checkmate. The crab wins!', chessStale: 'Stalemate: draw', chess50: 'Draw by the 50-move rule', chessIns: 'Draw: not enough pieces', chessPetCheck: 'The crab gives check',
+    shipsMine: 'Your fleet', shipsEnemy: "Crab's fleet", shipsShuffle: 'Shuffle', shipsYours: "Your shot: click the crab's field", shipsAgain: 'Hit! Shoot again', shipsSunk: 'Sunk!', shipsMiss: "Miss. Crab's turn", shipsPetHit: 'The crab hits…', shipsPetSunk: 'The crab sank your ship', shipsPetMiss: 'The crab missed. Your turn',
+    snakeHelp: 'Arrows / WASD · space = pause', snakeScore: 'Score', snakeOver: 'Game over. Enter = again', snakePause: 'Paused',
     menuTarget: 'Send messages to', targetCode: 'Claude Code', targetChat: 'Regular chat', chatOpened: 'Opened a new chat in Claude with your text. Press Send there.', chatPaste: 'I copied your text. In Claude press Ctrl+V, then Enter.', chatPasted: 'Pasted into the open Claude chat. Check it and press Enter there.', noDesktop: 'Could not open Claude Desktop.',
     gBall: 'Beach ball', gBallStop: 'Put the ball away', ballStart: 'Grab the ball with the mouse and throw it! Right-click it to put it away.', ballDrop: 'It fell! Rally: {x}, record: {best}', ballRecord: 'New record: {x}!',
     victory: 'Yes! Got it on try #{x}!',
@@ -21,6 +25,10 @@ const T = {
     menuWindows: 'React to window switching', menuSleep: 'Go to sleep', menuQuit: 'Quit Crab Pet', menuDesktop: 'Attach to Claude Desktop', menuChatDetect: 'Detect chat replies (experimental)',
   },
   ru: {
+    menuSize: 'Размер', unitMin: ' мин', unitSec: ' с', gameYourTurnPlain: 'Ваш ход',
+    chessTurn: 'Ваш ход (белые)', chessCheck: 'Шах! Ваш ход', chessPet: 'Краб думает…', chessMate: 'Мат! Вы победили 🎉', chessMatedYou: 'Вам мат. Краб победил!', chessStale: 'Пат: ничья', chess50: 'Ничья по правилу 50 ходов', chessIns: 'Ничья: мало фигур', chessPetCheck: 'Краб объявил шах',
+    shipsMine: 'Ваш флот', shipsEnemy: 'Флот краба', shipsShuffle: 'Перемешать', shipsYours: 'Ваш выстрел — клик по полю краба', shipsAgain: 'Попал! Стреляйте ещё', shipsSunk: 'Потопил!', shipsMiss: 'Мимо. Ход краба', shipsPetHit: 'Краб попал…', shipsPetSunk: 'Краб потопил ваш корабль', shipsPetMiss: 'Краб промахнулся. Ваш ход',
+    snakeHelp: 'Стрелки / WASD · пробел — пауза', snakeScore: 'Счёт', snakeOver: 'Конец игры. Enter — заново', snakePause: 'Пауза',
     menuTarget: 'Куда писать', targetCode: 'Claude Code', targetChat: 'Обычный чат', chatOpened: 'Открыл в Claude новый чат с твоим текстом. Нажми там «Отправить».', chatPaste: 'Я скопировал текст. Нажми в Claude Ctrl+V, потом Enter.', chatPasted: 'Вставил в открытый чат Claude. Проверь и нажми там Enter.', noDesktop: 'Не получилось открыть Claude Desktop.',
     gBall: 'Пляжный мяч', gBallStop: 'Убрать мяч', ballStart: 'Хватай мяч мышью и бросай! Правый клик по мячу уберёт его.', ballDrop: 'Мяч упал! Серия: {x}, рекорд: {best}', ballRecord: 'Новый рекорд: {x}!',
     victory: 'Ура! Получилось с {x}-й попытки!',
@@ -41,8 +49,11 @@ const T = {
     menuWindows: 'Реагировать на смену окон', menuSleep: 'Уложить спать', menuQuit: 'Выйти из Crab Pet', menuDesktop: 'Привязать к Claude Desktop', menuChatDetect: 'Реагировать на ответы в чате (экспериментально)',
   },
 };
+// the other languages; a key one of them lacks falls back to English
+for (const [code, l] of Object.entries(require('./locales').LOCALES)) T[code] = Object.assign({}, T.en, l.ui);
 function pick(lang, locale) {
-  if (lang === 'ru' || lang === 'en') return lang;
-  return /^ru/i.test(locale || '') ? 'ru' : 'en';
+  if (Object.prototype.hasOwnProperty.call(T, lang)) return lang;
+  const system = String(locale || '').slice(0, 2).toLowerCase();
+  return Object.prototype.hasOwnProperty.call(T, system) ? system : 'en';
 }
 module.exports = { T, pick, tr: (lang, k) => (T[lang] || T.en)[k] || T.en[k] || k };

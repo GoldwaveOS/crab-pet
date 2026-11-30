@@ -1,10 +1,11 @@
 'use strict';
 (async function () {
   const A = await window.api.assets(); const T = A.strings; const $ = (id) => document.getElementById(id);
+  document.body.dir = A.lang === 'ar' ? 'rtl' : 'ltr';
   $('title').textContent = T.notesTitle; $('t').placeholder = T.notesPlaceholder; $('add').textContent = T.notesAdd;
   $('x').addEventListener('click', () => window.api.notesClose()); window.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.api.notesClose(); });
   for (const [v, k] of [[0, 'remNone'], [5, 'rem5'], [15, 'rem15'], [30, 'rem30'], [60, 'rem60'], [120, 'rem120'], [-1, 'remTomorrow']]) { const o = document.createElement('option'); o.value = v; o.textContent = T[k]; $('r').appendChild(o); }
-  const fmt = (ms) => new Date(ms).toLocaleString(A.lang === 'ru' ? 'ru-RU' : 'en-GB', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const fmt = (ms) => new Date(ms).toLocaleString(A.lang === 'en' ? 'en-GB' : A.lang, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   function render(list) {
     const el = $('list'); el.textContent = '';
     if (!list.length) { const d = document.createElement('div'); d.id = 'empty'; d.textContent = T.notesEmpty; el.appendChild(d); return; }

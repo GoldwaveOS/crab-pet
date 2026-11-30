@@ -1,6 +1,6 @@
 {
   "name": "crab-pet",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "private": true,
   "description": "Crab Pet desktop app (Electron). Installed into the plugin data dir on first launch.",
   "main": "app/main.js",

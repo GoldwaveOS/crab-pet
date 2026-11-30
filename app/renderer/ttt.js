@@ -17,12 +17,12 @@
   function human(i) { if (over || busy || board[i]) return; board[i] = 1; render(); if (!end()) petMove(); }
   function petMove() {
     busy = true; K.say(T.gamePetThinking); K.event('think');
-    setTimeout(() => { const m = G.choose(board, -1, level); if (m >= 0) board[m] = -1; busy = false; render(); if (!end()) K.say(T.gameYourTurn.replace(' (white)', '').replace(' (белые)', '')); }, 500);
+    setTimeout(() => { const m = G.choose(board, -1, level); if (m >= 0) board[m] = -1; busy = false; render(); if (!end()) K.say(T.gameYourTurnPlain); }, 500);
   }
   function newGame() {
     board = new Array(9).fill(0); over = false; busy = false; render();
     if (!first) humanFirst = !humanFirst; first = false; K.event('start');
-    if (humanFirst) K.say(T.gameYourTurn.replace(' (white)', '').replace(' (белые)', '')); else petMove();
+    if (humanFirst) K.say(T.gameYourTurnPlain); else petMove();
   }
   newGame();
 })();
