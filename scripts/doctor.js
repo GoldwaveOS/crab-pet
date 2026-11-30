@@ -46,7 +46,8 @@ function watchProbe(ms) {            // run the Windows watcher for a few second
   const nodeMajor = Number(process.versions.node.split('.')[0]);
   nodeMajor >= 18 ? ok(`Node.js ${process.version}`) : no(`Node.js ${process.version} is too old`, 'install Node.js 18 or newer');
 
-  const exe = C.findElectron();
+  const exe = C.findElectron(true);
+  if (exe && !C.findElectron()) wn('Electron is older than this version asks for', 'it is updated the next time the pet is started');
   exe ? ok(`Electron installed: ${exe}`) : no('Electron is not installed yet', 'run: node scripts/petctl.js start   (it downloads Electron once, about a minute)');
 
   const alive = await C.daemonAlive(); let state = null;

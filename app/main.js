@@ -1,5 +1,5 @@
 'use strict';
-const { app, BrowserWindow, ipcMain, screen, Tray, Menu, nativeImage, net, shell, dialog, Notification, clipboard } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, Tray, Menu, nativeImage, net, shell, dialog, Notification, clipboard, ClipboardItem } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
@@ -197,7 +197,7 @@ const pasteIntoClaude = () => new Promise((resolve) => {              // 'pasted
     (err, out) => { if (err) console.error('[paste]', err.message); resolve(String(out || '').trim().split(/\r?\n/).pop() || 'blocked'); });
 });
 async function openRegularChat(text) {
-  const r = await sendToChat(text, { clipboard, paste: pasteIntoClaude, openLink: (url) => shell.openExternal(url) });
+  const r = await sendToChat(text, { clipboard, ClipboardItem, paste: pasteIntoClaude, openLink: (url) => shell.openExternal(url) });
   if (r.ok) { bump('msgs'); if (chatWin) chatWin.hide(); bubble(tr(r.status), 9000, 'info'); }   // out of the way of Claude's input box
   return r;
 }

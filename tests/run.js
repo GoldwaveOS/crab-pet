@@ -249,32 +249,58 @@ function req(info, method, route, body, headers = {}) {
     assert.strictEqual(chatLink('half an emoji \ud800').paste, false, 'does not throw');
   });
 
-  const chatRig = (paste, { platform = 'win32', before = 'old clipboard', openFails = false } = {}) => {
-    const cb = { value: before, readText: () => cb.value, readHTML: () => '', readRTF: () => '', readImage: () => ({ isEmpty: () => true }), writeText: (t) => { cb.value = t; }, write: (d) => { cb.value = d.text || ''; }, clear: () => { cb.value = ''; } };
-    const rig = { cb, opened: [], later: [], pasted: 0 };
-    rig.send = (text) => require('../app/core/regularchat').sendToChat(text, { platform, clipboard: cb, paste: async () => { rig.pasted++; return paste; },
+  // the clipboard of Electron 44+: everything returns a promise and whole items are read and written
+  const chatRig = (paste, { platform = 'win32', before = 'old clipboard', openFails = false, readFails = false } = {}) => {
+    class Item { constructor(data) { this.data = data; this.types = Object.keys(data); } async getType(t) { return this.data[t]; } }
+    const cb = { items: before ? [new Item({ 'text/plain': before, 'image/png': 'PICTURE' })] : [new Item({})],
+      read: async () => { if (readFails) throw new Error('busy'); return cb.items; }, readText: async () => (cb.items[0] && cb.items[0].data['text/plain']) || '',
+      writeText: async (t) => { cb.items = [new Item({ 'text/plain': t })]; }, write: async (items) => { cb.items = items; }, clear: () => { cb.items = []; } };
+    const rig = { cb, opened: [], later: [], pasted: 0, value: () => cb.readText(), runLater: () => Promise.all(rig.later.map((f) => f())) };
+    rig.send = (text) => require('../app/core/regularchat').sendToChat(text, { platform, clipboard: cb, ClipboardItem: Item, paste: async () => { rig.pasted++; return paste; },
       openLink: async (u) => { if (openFails) throw new Error('no app'); rig.opened.push(u); }, later: (fn) => rig.later.push(fn) });
     return rig;
   };
   await test('pasted into the open chat: no new chat, your clipboard comes back unless you copied something meanwhile', async () => {
     const a = chatRig('pasted'); assert.deepStrictEqual(await a.send('привет'), { ok: true, via: 'chat', status: 'chatPasted' });
-    assert.deepStrictEqual([a.opened, a.cb.value], [[], 'привет'], 'still there while Claude reads it'); a.later.forEach((f) => f()); assert.strictEqual(a.cb.value, 'old clipboard');
-    const b = chatRig('pasted'); await b.send('привет'); b.cb.value = 'something new'; b.later.forEach((f) => f()); assert.strictEqual(b.cb.value, 'something new');
-    const c = chatRig('pasted', { before: '' }); await c.send('x'); c.later.forEach((f) => f()); assert.strictEqual(c.cb.value, '');
+    assert.deepStrictEqual([a.opened, await a.value()], [[], 'привет'], 'still there while Claude reads it'); await a.runLater();
+    assert.deepStrictEqual([await a.value(), a.cb.items[0].types], ['old clipboard', ['text/plain', 'image/png']], 'every format is back');
+    const b = chatRig('pasted'); await b.send('привет'); await b.cb.writeText('something new'); await b.runLater(); assert.strictEqual(await b.value(), 'something new');
+    const c = chatRig('pasted', { before: '' }); await c.send('x'); await c.runLater(); assert.deepStrictEqual(c.cb.items, []);
+    const d = chatRig('pasted', { readFails: true }); await d.send('x'); await d.runLater(); assert.strictEqual(await d.value(), 'x', 'could not save it, so never wipe');
   });
   await test('Claude could not be brought forward: the text stays in the clipboard, nothing else happens', async () => {
-    for (const result of ['blocked', 'garbage', '']) { const a = chatRig(result); assert.strictEqual((await a.send('важное')).status, 'chatPaste'); assert.deepStrictEqual([a.opened, a.cb.value, a.later.length], [[], 'важное', 0]); }
+    for (const result of ['blocked', 'garbage', '']) { const a = chatRig(result); assert.strictEqual((await a.send('важное')).status, 'chatPaste'); assert.deepStrictEqual([a.opened, await a.value(), a.later.length], [[], 'важное', 0]); }
   });
   await test('no Claude window: a new chat by link; too long or no app never loses the text', async () => {
-    const a = chatRig('nowindow'); assert.strictEqual((await a.send('hi')).status, 'chatOpened'); assert.deepStrictEqual([a.opened.length, a.cb.value], [1, 'old clipboard']);
-    const long = 'я'.repeat(400); const b = chatRig('nowindow'); assert.strictEqual((await b.send(long)).status, 'chatPaste'); assert.deepStrictEqual([b.opened, b.cb.value], [['claude://claude.ai/new'], long]);
-    const c = chatRig('nowindow', { openFails: true }); assert.deepStrictEqual(await c.send(long), { ok: false, error: 'noDesktop' }); assert.strictEqual(c.cb.value, long);
-    const d = chatRig('pasted', { platform: 'darwin' }); await d.send('hi'); assert.deepStrictEqual([d.pasted, d.opened.length, d.cb.value], [0, 1, 'old clipboard']);
+    const a = chatRig('nowindow'); assert.strictEqual((await a.send('hi')).status, 'chatOpened'); assert.deepStrictEqual([a.opened.length, await a.value()], [1, 'old clipboard']);
+    const long = 'я'.repeat(400); const b = chatRig('nowindow'); assert.strictEqual((await b.send(long)).status, 'chatPaste'); assert.deepStrictEqual([b.opened, await b.value()], [['claude://claude.ai/new'], long]);
+    const c = chatRig('nowindow', { openFails: true }); assert.deepStrictEqual(await c.send(long), { ok: false, error: 'noDesktop' }); assert.strictEqual(await c.value(), long);
+    const d = chatRig('pasted', { platform: 'darwin' }); await d.send('hi'); assert.deepStrictEqual([d.pasted, d.opened.length, await d.value()], [0, 1, 'old clipboard']);
   });
   await test('the paste script never presses Enter', () => {
     const src = fs.readFileSync(path.join(ROOT, 'app', 'core', 'ps', 'paste.ps1'), 'utf8');
     assert.ok(/^[\x00-\x7f]*$/.test(src), 'ASCII only'); assert.ok(!/0x0D|SendKeys|ENTER\}|~/i.test(src.replace(/^#.*$/gm, '')), 'no Enter key');
     assert.ok(src.indexOf('-ne $h) { \'blocked\'') > 0 && src.indexOf('-ne $h) { \'blocked\'') < src.indexOf('keybd_event($'), 'checks the window before typing');
+  });
+
+  console.log('electron upgrade');
+  await test('an older Electron does not count as installed, but is still there as a fallback', () => {
+    const data = fs.mkdtempSync(path.join(tmp, 'data-')); const el = path.join(data, 'node_modules', 'electron'); fs.mkdirSync(path.join(el, 'dist'), { recursive: true });
+    fs.writeFileSync(path.join(el, 'path.txt'), 'electron.exe'); fs.writeFileSync(path.join(el, 'dist', 'electron.exe'), '');
+    const ask = (version) => { fs.writeFileSync(path.join(el, 'package.json'), JSON.stringify({ version }));
+      return JSON.parse(spawnSync(process.execPath, ['-e', 'const C = require(process.argv[1]); console.log(JSON.stringify([!!C.findElectron(), !!C.findElectron(true)]))', path.join(ROOT, 'scripts', 'common.js')], { env: Object.assign({}, process.env, { CLAUDE_PLUGIN_DATA: data }), encoding: 'utf8' }).stdout); };
+    const wanted = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).dependencies.electron;
+    assert.deepStrictEqual(ask('33.4.11'), [false, true]); assert.deepStrictEqual(ask(wanted), [true, true]);
+  });
+
+  console.log('jokes');
+  await test('a joke card reports its size while its window is still hidden (no animation frames there)', () => {
+    const el = () => ({ style: {}, className: '', textContent: '', offsetWidth: 200, offsetHeight: 80, classList: { add() {}, remove() {} } });
+    const els = { card: el(), img: el(), cap: el() }; let show; let ready = null;
+    const window = { api: { onMemeShow: (f) => { show = f; }, onMemeOut() {}, memeReady: (size) => { ready = size; }, memeDismiss() {} } };
+    const document = { getElementById: (id) => els[id], body: { addEventListener() {} } };
+    new Function('window', 'document', 'requestAnimationFrame', fs.readFileSync(path.join(ROOT, 'app', 'renderer', 'meme.js'), 'utf8'))(window, document, () => {});   // frames never come
+    show({ text: 'шутка' }); assert.deepStrictEqual(ready, { w: 210, h: 90 });
   });
 
   console.log('config');

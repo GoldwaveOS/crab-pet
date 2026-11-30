@@ -43,19 +43,20 @@ function winExtractFallback(env) {
 }
 
 try {
+  const [major, minor] = process.versions.node.split('.').map(Number);
+  if (major < 22 || (major === 22 && minor < 12)) throw new Error('Node.js 22.12 or newer is needed to install Electron, found ' + process.version);
   fs.copyFileSync(path.join(C.ROOT, 'package.json'), path.join(C.DATA, 'package.json'));
-  log('installing electron into ' + C.DATA + ' (one time, ~100 MB)');
+  log('installing electron into ' + C.DATA + ' (one time, ~160 MB)');
   const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  // Electron downloads its binary in a postinstall script. Force scripts on (some machines set ignore-scripts=true)
-  // and make sure a stray ELECTRON_SKIP_BINARY_DOWNLOAD cannot suppress the download.
+  // A stray ELECTRON_SKIP_BINARY_DOWNLOAD or ignore-scripts setting must not get in the way.
   const env = C.cleanEnv(); delete env.ELECTRON_SKIP_BINARY_DOWNLOAD; env.npm_config_ignore_scripts = 'false';
   const r = spawnSync(npm, ['install', '--omit=dev', '--no-audit', '--no-fund', '--ignore-scripts=false', '--foreground-scripts'], {
     cwd: C.DATA, stdio: 'inherit', shell: process.platform === 'win32', env,
   });
   if (r.status !== 0) throw new Error('npm install failed (exit ' + r.status + '). Is Node.js/npm on PATH?');
   if (!C.findElectron()) {
-    // The postinstall did not leave a binary behind: run Electron's own installer explicitly so we see its error.
-    log('electron binary missing after npm install, running electron/install.js directly');
+    // Electron 42+ no longer downloads itself during npm install: run its installer (also shows its errors).
+    log('downloading the electron binary');
     const inst = path.join(C.DATA, 'node_modules', 'electron', 'install.js');
     const r2 = spawnSync(process.execPath, [inst], { cwd: path.join(C.DATA, 'node_modules', 'electron'), stdio: 'inherit', env });
     if (r2.status !== 0) log('electron/install.js exited with ' + r2.status);
@@ -73,6 +74,7 @@ try {
 } catch (e) {
   log('FAILED: ' + e.message);
   try { fs.unlinkSync(lock); } catch (_) {}
+  if (C.findElectron(true)) log('starting with the Electron that is already here: ' + C.launchPet(true));   // better old than no pet
   process.exit(1);
 }
 try { fs.unlinkSync(lock); } catch (_) {}

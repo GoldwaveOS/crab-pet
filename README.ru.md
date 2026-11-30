@@ -30,7 +30,7 @@
    «Подробнее» → «Выполнить в любом случае» или сначала прочитайте `install.ps1`.
 3. Установщик поставит Node.js, если его нет (через winget), скопирует питомца в `%USERPROFILE%\crab-pet`, пропишет
    хуки Claude Code в `~/.claude/settings.json` (с копией `.bak`) и запустит краба. При первом запуске скачивается
-   Electron (около 100 МБ) — подождите около минуты.
+   Electron (около 160 МБ) — подождите около минуты.
 4. Без Claude Code ответьте `y` на вопрос «Start the pet automatically when Windows starts?», иначе после перезагрузки
    краба ничто не запустит.
 5. С Claude Code полностью перезапустите Claude Desktop (в том числе значок в трее) и начните локальную сессию.
@@ -39,7 +39,7 @@
 
 ### Установка как плагина Claude Code
 
-Нужны [Claude Code](https://code.claude.com) и Node.js 18+.
+Нужны [Claude Code](https://code.claude.com) и Node.js 22.12+.
 
 ```
 /plugin marketplace add GoldwaveOS/crab-pet

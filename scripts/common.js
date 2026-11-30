@@ -51,10 +51,13 @@ async function daemonAlive() {
 }
 
 // Path to the Electron executable, or null if it has not been installed yet.
-function findElectron() {
+// anyVersion: also accept an Electron older than package.json asks for (to report it, or to fall back to it offline).
+function findElectron(anyVersion) {
+  let wanted = ''; try { wanted = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).dependencies.electron; } catch (_) {}
   const roots = [path.join(DATA, 'node_modules'), path.join(ROOT, 'node_modules')];
   for (const r of roots) {
     try {
+      if (!anyVersion && wanted && JSON.parse(fs.readFileSync(path.join(r, 'electron', 'package.json'), 'utf8')).version !== wanted) continue;
       const pt = path.join(r, 'electron', 'path.txt');
       const rel = fs.readFileSync(pt, 'utf8').trim();
       const exe = path.join(r, 'electron', 'dist', rel);
@@ -71,11 +74,11 @@ function cleanEnv() {
 }
 
 // Start the pet (or install Electron first, then start it). Fully detached, never throws.
-function launchPet() {
+function launchPet(anyVersion) {
   try {
     if (process.env.CLAUDE_PET_NO_LAUNCH) return 'disabled';
     ensureDir(HOME);
-    const exe = findElectron();
+    const exe = findElectron(anyVersion);
     const out = fs.openSync(path.join(HOME, 'pet.log'), 'a');
     if (exe) {
       const args = [ROOT];
@@ -98,7 +101,7 @@ function loadConfigSync() {
 // even after the plugin directory changed. Refreshed on every SessionStart / petctl call.
 function writeLauncher() {
   try {
-    const exe = findElectron(); if (!exe) return;
+    const exe = findElectron(true); if (!exe) return;
     ensureDir(HOME);
     fs.writeFileSync(path.join(HOME, 'launcher.json'), JSON.stringify({ root: ROOT, electron: exe, node: process.execPath, updated: Date.now() }));
     fs.copyFileSync(path.join(__dirname, 'autostart-stub.js'), path.join(HOME, 'start.js'));

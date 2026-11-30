@@ -21,6 +21,10 @@ if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
     Pause-Exit 1
   }
 }
+if ([version]((node -v) -replace '^v|-.*$', '') -lt [version]'22.12.0') {
+  Write-Host ('Node.js ' + (node -v) + ' is too old: 22.12 or newer is needed. Run "winget upgrade OpenJS.NodeJS.LTS", then this installer again.') -ForegroundColor Red
+  Pause-Exit 1
+}
 Write-Host ('Node.js ' + (node -v)) -ForegroundColor Green
 
 # 2. Copy the plugin to a permanent place (%USERPROFILE%\crab-pet). Do not delete or move that folder afterwards.

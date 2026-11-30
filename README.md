@@ -30,14 +30,14 @@ Claude Code plugin (hooks, an MCP channel and a skill) plus a desktop app, not a
    anyway*, or read `install.ps1` first.
 3. The installer adds Node.js if it is missing (through winget), copies the pet to `%USERPROFILE%\crab-pet`, registers
    Claude Code hooks in `~/.claude/settings.json` (a `.bak` copy is made) and starts the crab. The first start downloads
-   Electron (about 100 MB), so give it a minute.
+   Electron (about 160 MB), so give it a minute.
 4. Without Claude Code, answer `y` to "Start the pet automatically when Windows starts?", otherwise nothing starts the
    crab after a reboot.
 5. With Claude Code, fully restart Claude Desktop (including its tray icon) and start a local session.
 
 ### Install as a Claude Code plugin
 
-Requires [Claude Code](https://code.claude.com) and Node.js 18+.
+Requires [Claude Code](https://code.claude.com) and Node.js 22.12+.
 
 ```
 /plugin marketplace add GoldwaveOS/crab-pet

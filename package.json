@@ -6,7 +6,7 @@
   "main": "app/main.js",
   "license": "MIT",
   "dependencies": {
-    "electron": "33.4.11"
+    "electron": "45.5.0"
   },
   "scripts": {
     "test": "node tests/run.js && node tests/games.js",
