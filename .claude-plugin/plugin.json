@@ -1,0 +1,31 @@
+{
+  "name": "crab-pet",
+  "displayName": "Crab Pet",
+  "version": "1.8.0",
+  "description": "Unofficial fan project. An animated pixel crab desktop pet that reacts to what Claude Code is doing and lets you talk to your live session.",
+  "author": {
+    "name": "GoldwaveOS"
+  },
+  "license": "MIT",
+  "keywords": [
+    "pet",
+    "mascot",
+    "desktop",
+    "windows",
+    "hooks",
+    "channel"
+  ],
+  "mcpServers": {
+    "pet": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/mcp.js"
+      ]
+    }
+  },
+  "channels": [
+    {
+      "server": "pet"
+    }
+  ]
+}

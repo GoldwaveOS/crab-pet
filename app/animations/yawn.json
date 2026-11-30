@@ -1,0 +1,6 @@
+{ "name": "yawn", "loop": false, "duration": 2000, "eyes": "open", "look": "none", "blink": false,
+  "eyesTrack": [[0,"open"],[350,"half"],[600,"line"],[1500,"half"],[1750,"open"]],
+  "tracks": {
+    "squash": [[0,0],[500,-2],[1400,-2],[2000,0]],
+    "armL": [[0,0],[500,-7],[1400,-7],[2000,0]], "armR": [[0,0],[500,-7],[1400,-7],[2000,0]]
+  } }

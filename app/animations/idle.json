@@ -1,0 +1,6 @@
+{ "name": "idle", "loop": true, "duration": 4000, "eyes": "open", "look": "cursor", "blink": true,
+  "tracks": {
+    "squash": [[0,0],[1000,1],[2000,0],[3000,1],[4000,0]],
+    "armL": [[0,0],[2000,1],[4000,0]],
+    "armR": [[0,0],[2000,1],[4000,0]]
+  } }

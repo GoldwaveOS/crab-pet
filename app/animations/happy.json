@@ -1,0 +1,11 @@
+{ "name": "happy", "loop": true, "duration": 640, "eyes": "happy", "look": "none", "blink": false,
+  "tracks": {
+    "y": [[0,0],[200,-6],[400,0],[520,-2],[640,0]],
+    "armL": [[0,-6],[320,-9],[640,-6]], "armR": [[0,-9],[320,-6],[640,-9]]
+  },
+  "props": [
+    { "sprite": "heart", "at": [29, 8],  "show": [[120, 640]] },
+    { "sprite": "spark", "at": [3, 12],  "show": [[0, 320]] },
+    { "sprite": "spark", "at": [56, 8],  "show": [[320, 640]] },
+    { "sprite": "spark", "at": [58, 22], "show": [[0, 200]] }
+  ] }

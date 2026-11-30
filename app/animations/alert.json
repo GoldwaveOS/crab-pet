@@ -1,0 +1,6 @@
+{ "name": "alert", "loop": true, "duration": 700, "eyes": "wide", "look": "cursor", "blink": false,
+  "tracks": {
+    "y": [[0,0],[150,-4],[300,0],[700,0]],
+    "armR": [[0,-8],[175,-4],[350,-8],[525,-4],[700,-8]]
+  },
+  "props": [ { "sprite": "excl", "at": [31, 3], "show": [[0, 350]] } ] }

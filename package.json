@@ -1,0 +1,15 @@
+{
+  "name": "crab-pet",
+  "version": "1.8.0",
+  "private": true,
+  "description": "Crab Pet desktop app (Electron). Installed into the plugin data dir on first launch.",
+  "main": "app/main.js",
+  "license": "MIT",
+  "dependencies": {
+    "electron": "33.4.11"
+  },
+  "scripts": {
+    "test": "node tests/run.js && node tests/games.js",
+    "start": "electron ."
+  }
+}

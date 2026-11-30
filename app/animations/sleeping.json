@@ -1,0 +1,10 @@
+{ "name": "sleeping", "loop": true, "duration": 4000, "eyes": "line", "look": "none", "blink": false,
+  "tracks": {
+    "squash": [[0,3],[2000,4],[4000,3]],
+    "armL": [[0,3],[2000,4],[4000,3]], "armR": [[0,3],[2000,4],[4000,3]]
+  },
+  "props": [
+    { "sprite": "z1", "at": [50, 12], "show": [[0, 1600]] },
+    { "sprite": "z2", "at": [53, 6],  "show": [[800, 2800]] },
+    { "sprite": "z1", "at": [57, 1],  "show": [[1800, 4000]] }
+  ] }

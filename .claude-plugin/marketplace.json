@@ -1,0 +1,14 @@
+{
+  "name": "crab-pet-marketplace",
+  "owner": {
+    "name": "GoldwaveOS"
+  },
+  "plugins": [
+    {
+      "name": "crab-pet",
+      "source": "./",
+      "description": "Animated pixel desktop pet that reacts to Claude Code and lets you talk to your live session."
+    }
+  ],
+  "description": "Crab Pet: an animated pixel crab on your desktop that reacts to Claude Code. Unofficial fan project."
+}

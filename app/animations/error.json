@@ -1,0 +1,10 @@
+{ "name": "error", "loop": true, "duration": 800, "eyes": "x", "look": "none", "blink": false,
+  "tracks": {
+    "x": [[0,0],[60,-2],[120,2],[180,-2],[240,2],[300,0],[800,0]],
+    "squash": [[0,1]], "armL": [[0,-4]], "armR": [[0,-4]]
+  },
+  "props": [
+    { "sprite": "excl",  "at": [31, 4],  "show": [[0, 800]] },
+    { "sprite": "sweat", "at": [51, 12], "show": [[0, 400]] },
+    { "sprite": "sweat", "at": [51, 17], "show": [[400, 800]] }
+  ] }

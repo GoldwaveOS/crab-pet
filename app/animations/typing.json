@@ -1,0 +1,11 @@
+{ "name": "typing", "loop": true, "duration": 360, "sit": true, "eyes": "open", "look": "none", "blink": true,
+  "tracks": {
+    "lookX": [[0,0],[180,1],[360,0]], "lookY": [[0,2]],
+    "squash": [[0,6]],
+    "armL": [[0,5],[90,1],[180,5],[270,1],[360,5]],
+    "armR": [[0,1],[90,5],[180,1],[270,5],[360,1]]
+  },
+  "props": [
+    { "sprite": "laptopLid",  "at": [16, 36], "layer": "front" },
+    { "sprite": "laptopBase", "at": [12, 50], "layer": "front" }
+  ] }

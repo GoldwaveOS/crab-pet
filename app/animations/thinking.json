@@ -1,0 +1,11 @@
+{ "name": "thinking", "loop": true, "duration": 2400, "eyes": "open", "look": "none", "blink": true,
+  "tracks": {
+    "lookX": [[0,-2]], "lookY": [[0,-2]],
+    "squash": [[0,0],[1200,1],[2400,0]],
+    "armR": [[0,-3],[600,-5],[1200,-3],[1800,-5],[2400,-3]]
+  },
+  "props": [
+    { "sprite": "dot",    "at": [46, 12], "show": [[300, 2400]] },
+    { "sprite": "dot",    "at": [50, 8],  "show": [[900, 2400]] },
+    { "sprite": "dotBig", "at": [53, 0],  "show": [[1500, 2400]] }
+  ] }

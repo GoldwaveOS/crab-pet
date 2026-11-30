@@ -1,0 +1,30 @@
+'use strict';
+// Needs a running pet started with: CLAUDE_PET_TEST=1 CLAUDE_PET_FORCE_DESKTOP=1  (Linux simulation of the Windows watcher)
+const assert = require('assert');
+const C = require('../scripts/common');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const watch = (payload) => C.request('POST', '/debug/emit', { channel: 'watch', payload });
+const st = async () => (await C.request('GET', '/state')).json;
+(async () => {
+  let s = await st(); console.log('start: visible=', s.desktop.visible, 'seen=', s.desktop.seen);
+  assert.strictEqual(s.desktop.visible, false, 'hidden until Claude Desktop is detected');
+  await watch({ k: 'app', present: true, min: false, l: 200, t: 100, r: 1300, b: 800 }); await sleep(400);
+  s = await st(); const b1 = s.desktop.bounds;
+  console.log('app open ->', JSON.stringify({ visible: s.desktop.visible, attached: s.desktop.attached, bounds: b1 }));
+  assert.ok(s.desktop.visible && s.desktop.attached);
+  assert.strictEqual(b1.x + b1.width, 1300 - 16); assert.strictEqual(b1.y + b1.height, 800 - 6);
+  await watch({ k: 'app', present: true, min: false, l: 300, t: 200, r: 1400, b: 850 }); await sleep(300);
+  const b2 = (await st()).desktop.bounds; console.log('window moved -> pet moved by', b2.x - b1.x, b2.y - b1.y);
+  assert.deepStrictEqual([b2.x - b1.x, b2.y - b1.y], [100, 50]);
+  await watch({ k: 'app', present: true, min: true, l: -32000, t: -32000, r: -31840, b: -31972 }); await sleep(300);
+  s = await st(); console.log('minimised -> visible=', s.desktop.visible); assert.strictEqual(s.desktop.visible, false);
+  await watch({ k: 'app', present: true, min: false, l: 300, t: 200, r: 1400, b: 850 }); await sleep(300);
+  s = await st(); assert.strictEqual(s.desktop.visible, true); console.log('restored -> visible=true');
+  await watch({ k: 'busy', v: true }); await sleep(500);
+  s = await st(); console.log('chat streaming -> state', s.state); assert.strictEqual(s.state, 'typing');
+  await watch({ k: 'busy', v: false }); await sleep(1500); await watch({ k: 'busy', v: true }); await sleep(1500); await watch({ k: 'busy', v: false }); await sleep(400);
+  s = await st(); console.log('answer finished -> state', s.state); assert.strictEqual(s.state, 'happy');
+  await watch({ k: 'app', present: false }); await sleep(300);
+  s = await st(); console.log('app closed -> visible=', s.desktop.visible); assert.strictEqual(s.desktop.visible, false);
+  console.log('DESKTOP SIM OK');
+})().catch((e) => { console.error('FAIL', e.message); process.exit(1); });

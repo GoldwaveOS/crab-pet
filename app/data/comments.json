@@ -1,0 +1,160 @@
+{
+ "ru": {
+  "browser": [
+   "Опять браузер? Только не сорок семь вкладок.",
+   "Ищешь ответ или прокрастинируешь? Я не осуждаю.",
+   "Если это StackOverflow, поклон ему.",
+   "Вкладок много, а клешней у меня две."
+  ],
+  "editor": [
+   "Код пишем? Люблю звук клавиш.",
+   "Не забудь сохранить. Я серьёзно.",
+   "Красивый код. Ну, издалека точно.",
+   "Редактор открыт, значит, всё серьёзно."
+  ],
+  "terminal": [
+   "Терминал: тут рождаются и умирают баги.",
+   "Только не rm -rf без раздумий.",
+   "Чёрный экран самый честный.",
+   "Команды как заклинания. Не перепутай."
+  ],
+  "messenger": [
+   "Отвлекаемся на чатики? Пять минут, договорились?",
+   "Кто-то ждёт ответа... или это просто спам.",
+   "Мессенджер — главный враг дедлайнов."
+  ],
+  "video": [
+   "Кино? Тогда я посижу тихо.",
+   "Перерыв заслужен. Попкорн за мной.",
+   "Только не засни, ладно?"
+  ],
+  "music": [
+   "Хорошая музыка помогает кодить. Громче!",
+   "Под такое хочется танцевать. Я бы сплясал.",
+   "Плейлист что надо."
+  ],
+  "game": [
+   "Играем? Возьми меня в команду!",
+   "Только не забудь про дедлайны.",
+   "Один заход, и за работу. Обещаешь?"
+  ],
+  "office": [
+   "Документы тоже работа. Почти как код.",
+   "Таблица? Люблю цифры, особенно ровные.",
+   "Офисный режим включён."
+  ],
+  "design": [
+   "Красота! Нарисуй мне шляпу.",
+   "Пиксель в пиксель, мой любимый жанр.",
+   "Вот это глаз у тебя."
+  ],
+  "failStreak": [
+   "Три ошибки подряд. Вдох, выдох, найдём причину.",
+   "Красное не навсегда. Давай по шагам.",
+   "Падает? Значит, где-то есть простая причина."
+  ],
+  "manyFiles": [
+   "Claude правит уже много файлов. Проверь дифф, пока не поздно.",
+   "Столько файлов за раз! Загляни в git diff."
+  ],
+  "firstDone": [
+   "Первая готовая задача за сегодня. Хорошее начало!",
+   "Есть первая победа дня!"
+  ],
+  "longTurn": [
+   "Claude работает уже долго. Самое время размяться.",
+   "Пока Claude думает, можно выпить воды."
+  ],
+  "longSame": [
+   "Ты уже {m} минут в одном окне. Встань, потянись.",
+   "{m} минут без смены окна. Глазам нужен отдых."
+  ],
+  "night": [
+   "Уже глубокая ночь. Сон тоже часть проекта.",
+   "Ночные баги самые хитрые. Утром найдёшь за минуту."
+  ],
+  "morning": [
+   "Доброе утро! Кофе и вперёд.",
+   "С добрым утром! Сегодня всё получится."
+  ]
+ },
+ "en": {
+  "browser": [
+   "Browser again? Please, not forty-seven tabs.",
+   "Looking for an answer or procrastinating? No judgement.",
+   "If it is StackOverflow, bow to it.",
+   "So many tabs, and I only have two claws."
+  ],
+  "editor": [
+   "Writing code? I love the sound of keys.",
+   "Don't forget to save. I mean it.",
+   "Beautiful code. Well, from a distance.",
+   "Editor open, so it is serious."
+  ],
+  "terminal": [
+   "Terminal: where bugs are born and die.",
+   "No rm -rf without thinking.",
+   "The black screen is the most honest one.",
+   "Commands are spells. Don't mix them up."
+  ],
+  "messenger": [
+   "Distracted by chats? Five minutes, deal?",
+   "Someone is waiting for a reply... or it is spam.",
+   "Messengers: the main enemy of deadlines."
+  ],
+  "video": [
+   "A movie? Then I will sit quietly.",
+   "Break earned. Popcorn is on me.",
+   "Just don't fall asleep, okay?"
+  ],
+  "music": [
+   "Good music helps coding. Louder!",
+   "I would dance to this.",
+   "Nice playlist."
+  ],
+  "game": [
+   "Playing? Take me on your team!",
+   "Don't forget about deadlines.",
+   "One round, then back to work. Promise?"
+  ],
+  "office": [
+   "Documents are work too. Almost like code.",
+   "A spreadsheet? I like numbers, especially even ones.",
+   "Office mode on."
+  ],
+  "design": [
+   "Beautiful! Draw me a hat.",
+   "Pixel perfect, my favourite genre.",
+   "What an eye you have."
+  ],
+  "failStreak": [
+   "Three errors in a row. Breathe, we will find the cause.",
+   "Red is not forever. Step by step.",
+   "Failing means there is a simple cause somewhere."
+  ],
+  "manyFiles": [
+   "Claude is editing a lot of files. Check the diff while it is cheap.",
+   "So many files at once! Peek at git diff."
+  ],
+  "firstDone": [
+   "First finished task of the day. Good start!",
+   "First win of the day!"
+  ],
+  "longTurn": [
+   "Claude has been working for a while. Time to stretch.",
+   "While Claude thinks, have some water."
+  ],
+  "longSame": [
+   "{m} minutes in the same window. Stand up, stretch.",
+   "{m} minutes without switching windows. Rest your eyes."
+  ],
+  "night": [
+   "It is deep night. Sleep is part of the project too.",
+   "Night bugs are the sneakiest. You will find it in a minute in the morning."
+  ],
+  "morning": [
+   "Good morning! Coffee and go.",
+   "Good morning! Today will go well."
+  ]
+ }
+}

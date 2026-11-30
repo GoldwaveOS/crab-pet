@@ -1,0 +1,6 @@
+{ "name": "holdMeme", "loop": true, "duration": 1000, "eyes": "happy", "look": "none", "blink": false,
+  "tracks": {
+    "y": [[0,0],[500,-1],[1000,0]],
+    "armL": [[0,-8],[500,-9],[1000,-8]], "armR": [[0,-9],[500,-8],[1000,-9]], "armRx": [[0,-3]]
+  },
+  "props": [ { "sprite": "phoneL", "at": [30, 6] } ] }

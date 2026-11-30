@@ -1,0 +1,22 @@
+/* shared by ttt / ships / snake (header, status, bar come from checkers.css) */
+#bar2 { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 4px 0 10px; flex-wrap: wrap; }
+.tb { display: grid; grid-template-columns: repeat(3, 110px); grid-template-rows: repeat(3, 110px); gap: 6px; padding: 6px; background: #3a2f2a; box-shadow: 4px 4px 0 rgba(0,0,0,.4); }
+.tc { background: #7a5238; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+.tc:hover { background: #8a6244; } .tc.taken { cursor: default; } .tc.win { background: #b9824f; }
+.tx { width: 64px; height: 64px; position: relative; } .tx::before, .tx::after { content: ""; position: absolute; left: 50%; top: -6px; width: 14px; height: 76px; margin-left: -7px; background: #f2e8d8; box-shadow: inset -4px -4px 0 #cdbfa8; transform: rotate(45deg); } .tx::after { transform: rotate(-45deg); }
+.to { width: 66px; height: 66px; background: #F45D48; box-shadow: inset -6px -6px 0 #c4442f; position: relative; clip-path: polygon(30% 0,70% 0,70% 10%,90% 10%,90% 30%,100% 30%,100% 70%,90% 70%,90% 90%,70% 90%,70% 100%,30% 100%,30% 90%,10% 90%,10% 70%,0 70%,0 30%,10% 30%,10% 10%,30% 10%); }
+.to::before, .to::after { content: ""; position: absolute; top: 32%; width: 14%; height: 14%; background: #111; } .to::before { left: 28%; } .to::after { right: 28%; }
+#boards { display: flex; justify-content: center; gap: 26px; padding: 4px 10px 6px; }
+.fleet h4 { margin: 0 0 4px; text-align: center; font-size: 12px; font-weight: 400; color: var(--dim); }
+.sb { display: grid; grid-template-columns: repeat(10, 30px); grid-template-rows: repeat(10, 30px); gap: 1px; padding: 3px; background: #3a2f2a; box-shadow: 4px 4px 0 rgba(0,0,0,.4); }
+.sc { background: #2d4a63; position: relative; font-size: 18px; line-height: 30px; text-align: center; color: #fff; }
+.sc.ship { background: #8f9aa8; box-shadow: inset -3px -3px 0 #69737f; } .sc.aim { cursor: crosshair; } .sc.aim:hover { background: #3d6286; }
+.sc.miss::after { content: "•"; color: #bcd; } .sc.hit { background: #b0442f; } .sc.hit::after { content: "✕"; } .sc.sunk { background: #5a1f17; } .sc.sunk::after { content: "✕"; color: #f4a99c; }
+#snakeWrap { display: flex; justify-content: center; padding: 4px 0 8px; } #sc { border: 3px solid #3a2f2a; box-shadow: 4px 4px 0 rgba(0,0,0,.4); background: #1a1513; image-rendering: pixelated; }
+.cg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 40px; line-height: 1; pointer-events: none; font-family: "Segoe UI Symbol", "DejaVu Sans", sans-serif; }
+.cg.w { color: #f6efe3; text-shadow: 0 0 2px #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; }
+.cg.b { color: #F45D48; text-shadow: 0 0 2px #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; }
+.sq.chk { background: #b0442f !important; } .sq.cap::after { content: ""; position: absolute; inset: 3px; border: 3px solid rgba(244,93,72,.9); }
+#promo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; gap: 6px; padding: 10px; background: #1c1917; border: 2px solid #F45D48; box-shadow: 4px 4px 0 rgba(0,0,0,.5); }
+#promo button { width: 54px; height: 54px; font-size: 36px; background: #3a2f2a; border: 0; color: #f6efe3; cursor: pointer; font-family: "Segoe UI Symbol", "DejaVu Sans", sans-serif; } #promo button:hover { background: #7a5238; }
+#promo[hidden] { display: none; }

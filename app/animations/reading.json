@@ -1,0 +1,6 @@
+{ "name": "reading", "loop": true, "duration": 3000, "eyes": "open", "look": "none", "blink": true,
+  "tracks": {
+    "lookX": [[0,-2],[1200,2],[1350,-2],[2550,2],[2700,-2],[3000,-2]], "lookY": [[0,1]],
+    "squash": [[0,1]], "armL": [[0,-1]], "armR": [[0,-1]]
+  },
+  "props": [ { "sprite": "page", "at": [26, 38], "layer": "front" } ] }

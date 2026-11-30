@@ -1,0 +1,17 @@
+{ "name": "victory", "loop": true, "duration": 960, "eyes": "happy", "look": "none", "blink": false,
+  "tracks": {
+    "y": [[0,0],[240,-8],[480,0],[720,-4],[960,0]],
+    "armL": [[0,-8],[240,-10],[480,-6],[720,-10],[960,-8]], "armR": [[0,-8],[240,-10],[480,-6],[720,-10],[960,-8]]
+  },
+  "props": [
+    { "sprite": "confettiA", "at": [1, 0],   "show": [[0, 240]],  "layer": "front" },
+    { "sprite": "confettiA", "at": [1, 7],   "show": [[240, 480]], "layer": "front" },
+    { "sprite": "confettiA", "at": [2, 15],  "show": [[480, 720]], "layer": "front" },
+    { "sprite": "confettiA", "at": [1, 24],  "show": [[720, 960]], "layer": "front" },
+    { "sprite": "confettiB", "at": [49, 14], "show": [[0, 240]],  "layer": "front" },
+    { "sprite": "confettiB", "at": [48, 23], "show": [[240, 480]], "layer": "front" },
+    { "sprite": "confettiB", "at": [49, 0],  "show": [[480, 720]], "layer": "front" },
+    { "sprite": "confettiB", "at": [48, 7],  "show": [[720, 960]], "layer": "front" },
+    { "sprite": "spark", "at": [14, 3], "show": [[0, 320]] },
+    { "sprite": "spark", "at": [45, 5], "show": [[480, 800]] }
+  ] }

@@ -1,0 +1,27 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; user-select: none; -webkit-user-select: none; }
+body { position: relative; width: var(--win-w, 100%); font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; }
+#pet { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); image-rendering: pixelated; cursor: grab; }
+body.dragging #pet { cursor: grabbing; }
+#bubble {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--pet-h, 224px) + 8px);
+  width: max-content; max-width: 280px; padding: 7px 10px; font-size: 13px; line-height: 1.3; color: #1a1412; background: #fff7f0;
+  border: 2px solid #1a1412; box-shadow: 3px 3px 0 rgba(0,0,0,.28); word-break: break-word; white-space: pre-line; pointer-events: none;
+  animation: pop .12s ease-out;
+}
+#bubble::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 10px; height: 10px; margin-left: -5px; background: #fff7f0; border-right: 2px solid #1a1412; border-bottom: 2px solid #1a1412; transform: rotate(45deg); }
+#bubble.alert { background: #ffe9a8; } #bubble.alert::after { background: #ffe9a8; }
+#bubble.error { background: #ffb4a8; } #bubble.error::after { background: #ffb4a8; }
+@keyframes pop { from { transform: translateX(-50%) scale(.85); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+#perm { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--pet-h, 224px) + 6px); width: 296px; box-sizing: border-box; padding: 8px 10px 10px;
+  background: #1c1917; color: #f3ece6; border: 2px solid #F45D48; box-shadow: 3px 3px 0 rgba(0,0,0,.4); font-size: 12px; }
+#permTitle { font-weight: 700; color: #ffd166; margin-bottom: 4px; }
+#permTool { opacity: .8; margin-bottom: 3px; }
+#permDetails { margin: 0 0 8px; padding: 5px 6px; background: #121010; max-height: 56px; overflow: hidden; white-space: pre-wrap; word-break: break-all; font: 11px/1.3 inherit; color: #f3ece6; }
+#permBtns { display: flex; gap: 6px; }
+#permBtns button { flex: 1; border: 0; padding: 6px 4px; font: 700 12px inherit; cursor: pointer; color: #1a1412; }
+#permAllow { background: #7ee787; } #permDeny { background: #ff7b72; } #permLater { background: #c9c1ba; }
+#permMore { margin-top: 4px; font-size: 11px; opacity: .7; }
+#permBar { margin-top: 6px; height: 3px; background: #3a332e; } #permBar i { display: block; height: 100%; width: 100%; background: #F45D48; }
+#copyBtn { position: absolute; left: calc(50% + 46px); bottom: calc(var(--pet-h, 224px) - 6px); width: 38px; height: 34px; border: 2px solid #1a1412; background: #fff7f0; font-size: 18px; line-height: 1; cursor: pointer; box-shadow: 3px 3px 0 rgba(0,0,0,.3); padding: 0; }
+#copyBtn:hover { background: #ffe9a8; }
+#copyBtn[hidden] { display: none !important; }

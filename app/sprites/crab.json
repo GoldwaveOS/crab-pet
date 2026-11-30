@@ -1,0 +1,169 @@
+{
+  "_doc": "Crab Pet crab. size = virtual canvas (sprite px). crabAt = crab origin on the canvas. Part positions are relative to crabAt. Rows use palette letters, \".\" = transparent.",
+  "size": [
+    64,
+    56
+  ],
+  "crabAt": [
+    8,
+    18
+  ],
+  "palette": {
+    "o": "#F45D48",
+    "k": "#111111",
+    "w": "#FFFFFF",
+    "s": "rgba(0,0,0,0.20)",
+    "g": "#8A93A0",
+    "G": "#4E5560",
+    "l": "#C5CCD6",
+    "y": "#F4C542",
+    "r": "#E5484D",
+    "b": "#8ECAE6",
+    "c": "#6CB7E8",
+    "p": "#FF8FB1",
+    "t": "#3A3F47",
+    "v": "#9B5DE5",
+    "n": "#7A4B24",
+    "m": "#2EC27E",
+    "d": "#1B2A49",
+    "h": "#FFFFFF"
+  },
+  "parts": {
+    "body": {
+      "at": [
+        8,
+        0
+      ],
+      "rows": ["oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo", "oooooooooooooooooooooooooooooooo"]
+    },
+    "armL": {
+      "at": [
+        0,
+        8
+      ],
+      "rows": ["oooooooo", "oooooooo", "oooooooo", "oooooooo", "oooooooo", "oooooooo", "oooooooo", "oooooooo"]
+    },
+    "armR": {
+      "at": [
+        40,
+        8
+      ],
+      "rows": ["oooooooo", "oooooooo", "oooooooo", "oooooooo", "oooooooo", "oooooooo", "oooooooo", "oooooooo"]
+    },
+    "leg": {
+      "rows": ["oooo", "oooo", "oooo", "oooo", "oooo", "oooo", "oooo", "oooo"],
+      "at": [
+        [
+          8,
+          24
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          28,
+          24
+        ],
+        [
+          36,
+          24
+        ]
+      ]
+    },
+    "shadow": {
+      "at": [
+        2,
+        33
+      ],
+      "rows": ["....ssssssssssssssssssssssssssssssssssssssss....", "ssssssssssssssssssssssssssssssssssssssssssssssss"]
+    },
+    "eyeOpen": {
+      "rows": ["kkkk", "kkkk", "kkkk", "kkkk"]
+    },
+    "eyeWide": {
+      "rows": ["kkkk", "kkkk", "kkkk", "kkkk", "kkkk", "kkkk"]
+    },
+    "eyeHappy": {
+      "rows": [".kk.", "kkkk", "k..k"]
+    },
+    "eyeX": {
+      "rows": ["k..k", ".kk.", ".kk.", "k..k"]
+    },
+    "eyeLine": {
+      "rows": ["kkkk"]
+    },
+    "eyeHalf": {
+      "rows": ["kkkk", "kkkk"]
+    }
+  },
+  "eyes": {
+    "at": [
+      [
+        12,
+        4
+      ],
+      [
+        32,
+        4
+      ]
+    ],
+    "size": 4
+  },
+  "props": {
+    "laptopLid": {
+      "rows": [".gggggggggggggggggggggggggggggg.", "gllllllllllllllllllllllllllllggg", "gllllllllllllllllllllllllllllggg", "gllllllllllllllllllllllllllllggg", "gllllllllllllllllllllllllllllggg", "gllllllllllllllllllllllllllllggg", "gllllllllllllloolllllllllllllggg", "gllllllllllllloolllllllllllllggg", "gllllllllllllllllllllllllllllggg", "gllllllllllllllllllllllllllllggg", "gllllllllllllllllllllllllllllggg", "gllllllllllllllllllllllllllllggg", "gllllllllllllllllllllllllllllggg", "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"]
+    },
+    "laptopBase": {
+      "rows": ["GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG", "gggggggggggggggggggggggggggggggggggggggg", ".tttttttttttttttttttttttttttttttttttttt."]
+    },
+    "page": {
+      "rows": ["wwwwwwwwwwww", "wkkkkkkkkkkw", "wwwwwwwwwwww", "wkkkkkkkwwww", "wwwwwwwwwwww", "wkkkkkkkkkkw", "wwwwwwwwwwww", "wkkkkkwwwwww", "wwwwwwwwwwww", "wkkkkkkkkwww", "wwwwwwwwwwww"]
+    },
+    "z1": {
+      "rows": ["bbbb", "..b.", ".b..", "bbbb"]
+    },
+    "z2": {
+      "rows": ["bbbbbb", "....b.", "...b..", "..b...", ".b....", "bbbbbb"]
+    },
+    "dot": {
+      "rows": ["www", "www", "www"]
+    },
+    "dotBig": {
+      "rows": [".wwww.", "wwwwww", "wwwwww", "wwwwww", "wwwwww", ".wwww."]
+    },
+    "excl": {
+      "rows": ["rrr", "rrr", "rrr", "rrr", "rrr", "rrr", "...", "rrr", "rrr"]
+    },
+    "quest": {
+      "rows": [".yyyy.", "yy..yy", "....yy", "...yy.", "..yy..", "......", "..yy..", "..yy.."]
+    },
+    "heart": {
+      "rows": [".pp.pp.", "ppppppp", "ppppppp", ".ppppp.", "..ppp..", "...p..."]
+    },
+    "spark": {
+      "rows": ["..y..", "..y..", "yyyyy", "..y..", "..y.."]
+    },
+    "note": {
+      "rows": ["..yyyy.", "..y..y.", "..y..y.", "..y..y.", "yyy.yyy", "yyy.yyy"]
+    },
+    "phoneS": {
+      "rows": ["tttt", "tccc", "tccc", "tccc", "tttt"]
+    },
+    "phoneM": {
+      "rows": ["tttttttt", "tccccccc", "tcchhccc", "tccccccc", "tccccccc", "tccccccc", "tccccccc", "tttttttt"]
+    },
+    "phoneL": {
+      "rows": ["tttttttttttttt", "tbbbbbbbbbbbbt", "tbhhhbbbbbbbbt", "tbhbbbbbbbbbbt", "tbbbbbbbbbbbbt", "tbbbbbbbbbbbbt", "tbbbbbbbbbbbbt", "tbbbbbbbbbbbbt", "tbbbbbbbbbbbbt", "tbbbbbbbbbbbbt", "tbbbbbbbbbbbbt", "tttttttttttttt"]
+    },
+    "confettiA": {
+      "rows": ["y.....r.....", "...b.....p..", ".....m......", ".p......v...", "........y..b", "..v..r......"]
+    },
+    "confettiB": {
+      "rows": ["....v.....y.", "r.....m.....", "..y.......r.", ".....p..b...", "m.........p.", "....b..v...."]
+    },
+    "sweat": {
+      "rows": ["..c..", ".ccc.", "ccccc", "ccccc", ".ccc."]
+    }
+  }
+}

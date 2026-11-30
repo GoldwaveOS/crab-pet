@@ -1,0 +1,2 @@
+{ "name": "readingInput", "loop": true, "duration": 2000, "eyes": "open", "look": "input", "blink": true,
+  "tracks": { "squash": [[0,1]], "armL": [[0,0]], "armR": [[0,0]] } }

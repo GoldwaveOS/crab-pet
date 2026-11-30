@@ -1,0 +1,6 @@
+{ "name": "ballHit", "loop": false, "duration": 300, "eyes": "happy", "look": "none", "blink": false,
+  "tracks": {
+    "y": [[0,0],[90,-4],[300,0]],
+    "armL": [[0,-6],[90,-12],[300,-4]], "armR": [[0,-6],[90,-12],[300,-4]]
+  },
+  "props": [ { "sprite": "spark", "at": [29, 4], "show": [[0, 200]] } ] }

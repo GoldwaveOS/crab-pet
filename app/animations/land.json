@@ -1,0 +1,2 @@
+{ "name": "land", "loop": false, "duration": 420, "eyes": "wide", "look": "none", "blink": false,
+  "tracks": { "squash": [[0,3],[300,0],[420,0]], "armL": [[0,-3],[300,0]], "armR": [[0,-3],[300,0]] } }

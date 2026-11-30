@@ -1,0 +1,217 @@
+{
+ "_doc": "Cosmetics. rows use the palette of crab.json; at = [x,y] relative to the crab origin (hats use negative y). Add your own in ~/.claude-pet/cosmetics.json.",
+ "colors": {
+  "coral": {
+   "name": {
+    "ru": "Коралловый (оригинал)",
+    "en": "Coral (original)"
+   },
+   "hex": "#F45D48"
+  },
+  "orange": {
+   "name": {
+    "ru": "Оранжевый",
+    "en": "Orange"
+   },
+   "hex": "#FF8A2B"
+  },
+  "yellow": {
+   "name": {
+    "ru": "Жёлтый",
+    "en": "Yellow"
+   },
+   "hex": "#F2C230"
+  },
+  "green": {
+   "name": {
+    "ru": "Зелёный",
+    "en": "Green"
+   },
+   "hex": "#3FBF7F"
+  },
+  "teal": {
+   "name": {
+    "ru": "Бирюзовый",
+    "en": "Teal"
+   },
+   "hex": "#2BB8C9"
+  },
+  "blue": {
+   "name": {
+    "ru": "Синий",
+    "en": "Blue"
+   },
+   "hex": "#4C8DFF"
+  },
+  "purple": {
+   "name": {
+    "ru": "Фиолетовый",
+    "en": "Purple"
+   },
+   "hex": "#9B6BFF"
+  },
+  "pink": {
+   "name": {
+    "ru": "Розовый",
+    "en": "Pink"
+   },
+   "hex": "#FF7FB6"
+  },
+  "gray": {
+   "name": {
+    "ru": "Серый",
+    "en": "Gray"
+   },
+   "hex": "#9AA3AD"
+  }
+ },
+ "hats": {
+  "cap": {
+   "name": {
+    "ru": "Кепка",
+    "en": "Cap"
+   },
+   "at": [
+    14,
+    -5
+   ],
+   "rows": ["....rrrrrrrrrrrr....", "..rrrrrrrrrrrrrrrr..", "..rrrrrrrrrrrrrrrr..", "..rrrrrrrrrrrrrrrr..", "..dddddddddddddddddd", "..dddddddddddddddddd"]
+  },
+  "party": {
+   "name": {
+    "ru": "Праздничный колпак",
+    "en": "Party hat"
+   },
+   "at": [
+    19,
+    -9
+   ],
+   "rows": ["....yy....", "....pp....", "...pppp...", "...pyyp...", "..pppppp..", "..pyyyyp..", ".pppppppp.", ".pyyyyyyp.", "pppppppppp", "pppppppppp"]
+  },
+  "tophat": {
+   "name": {
+    "ru": "Цилиндр",
+    "en": "Top hat"
+   },
+   "at": [
+    18,
+    -7
+   ],
+   "rows": ["..kkkkkkkk..", "..kkkkkkkk..", "..kkkkkkkk..", "..kkkkkkkk..", "..rrrrrrrr..", "..kkkkkkkk..", "kkkkkkkkkkkk", "kkkkkkkkkkkk"]
+  },
+  "crown": {
+   "name": {
+    "ru": "Корона",
+    "en": "Crown"
+   },
+   "at": [
+    19,
+    -4
+   ],
+   "rows": ["y...yy...y", "yy..yy..yy", "yyyyyyyyyy", "yyyryyyryy", "yyyyyyyyyy"]
+  },
+  "wizard": {
+   "name": {
+    "ru": "Колпак волшебника",
+    "en": "Wizard hat"
+   },
+   "at": [
+    16,
+    -10
+   ],
+   "rows": [".......vv.......", "......vvvv......", ".....vvyvvv.....", ".....vvvvvv.....", "....vvvvvvvv....", "....vvvvyvvv....", "...vvvvvvvvvv...", "...vvvvvvvvvv...", "..vvvvvvvvvvvv..", "vvvvvvvvvvvvvvvv", "dddddddddddddddd"]
+  },
+  "ears": {
+   "name": {
+    "ru": "Кошачьи ушки",
+    "en": "Cat ears"
+   },
+   "at": [
+    10,
+    -3
+   ],
+   "rows": ["oo........................oo", "ooo......................ooo", "oppo....................oppo", "opppo..................opppo"]
+  }
+ },
+ "glasses": {
+  "round": {
+   "name": {
+    "ru": "Круглые очки",
+    "en": "Round glasses"
+   },
+   "at": [
+    10,
+    2
+   ],
+   "rows": [".GGGGGG..............GGGGGG.", "G......G............G......G", "G......G............G......G", "G......GGGGGGGGGGGGGG......G", "G......G............G......G", "G......G............G......G", "G......G............G......G", ".GGGGGG..............GGGGGG."]
+  },
+  "sun": {
+   "name": {
+    "ru": "Тёмные очки",
+    "en": "Sunglasses"
+   },
+   "at": [
+    10,
+    2
+   ],
+   "rows": [".kkkkkk..............kkkkkk.", "kkkkkkkk............kkkkkkkk", "kkwkkkkk............kkwkkkkk", "kkkkkkkkGGGGGGGGGGGGkkkkkkkk", "kkkkkkkk............kkkkkkkk", "kkkkkkkk............kkkkkkkk", "kkkkkkkk............kkkkkkkk", ".kkkkkk..............kkkkkk."]
+  },
+  "nerd": {
+   "name": {
+    "ru": "Очки умника",
+    "en": "Nerd glasses"
+   },
+   "at": [
+    10,
+    2
+   ],
+   "rows": [".nnnnnn..............nnnnnn.", "n......n............n......n", "n......n............n......n", "n......nnnnnnnnnnnnnn......n", "n......n............n......n", "n......n............n......n", "n......n............n......n", ".nnnnnn..............nnnnnn."]
+  }
+ },
+ "extras": {
+  "bowtie": {
+   "name": {
+    "ru": "Бабочка",
+    "en": "Bow tie"
+   },
+   "at": [
+    19,
+    17
+   ],
+   "rows": ["rr......rr", "rrr....rrr", "rrrrddrrrr", "rrr....rrr", "rr......rr"]
+  },
+  "scarf": {
+   "name": {
+    "ru": "Шарф",
+    "en": "Scarf"
+   },
+   "at": [
+    8,
+    18
+   ],
+   "rows": ["rrwwrrwwrrwwrrwwrrwwrrwwrrwwrrww", "rrwwrrwwrrwwrrwwrrwwrrwwrrwwrrww", "rrwwrrwwrrwwrrwwrrwwrrwwrrwwrrww", "........................rrww....", "........................rrww....", "........................rrww...."]
+  },
+  "blush": {
+   "name": {
+    "ru": "Румянец",
+    "en": "Blush"
+   },
+   "at": [
+    10,
+    9
+   ],
+   "rows": ["pppp..................pppp", "pppp..................pppp"]
+  },
+  "mustache": {
+   "name": {
+    "ru": "Усы",
+    "en": "Moustache"
+   },
+   "at": [
+    19,
+    11
+   ],
+   "rows": ["kkkk..kkkk", "kkkkkkkkkk", ".kk....kk."]
+  }
+ }
+}
