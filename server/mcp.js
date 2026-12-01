@@ -11,7 +11,7 @@ const C = require('../scripts/common');
 const SESSION_ID = process.env.CLAUDE_CODE_SESSION_ID || '';
 const PID = process.ppid;           // Claude Code spawns us directly
 const CWD = process.cwd();
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 
 const INSTRUCTIONS = [
   'The user has a desktop pet ("Crab Pet"). Messages from the pet arrive as <channel source="pet" ...> events;',

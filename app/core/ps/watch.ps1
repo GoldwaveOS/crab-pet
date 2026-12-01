@@ -8,11 +8,11 @@ $hwnd = [IntPtr]::Zero; $n = 0; $lastApp = ''; $lastFg = [IntPtr]::Zero; $lastFs
 # It is compared right here and forgotten: nothing but {"k":"song"} leaves this script.
 $songRx = 'it has to be this way.*youtube'
 $browsers = '^(chrome|msedge|firefox|opera|opera_gx|brave|vivaldi|browser|yandex|arc)$'
-$songOn = $false; $songAt = [DateTime]::MinValue
-function Test-Song($title, $now) {   # true once per opening: popups and short visits to another tab do not make it a new one
-  if ($title -match $songRx) { $first = -not $script:songOn; $script:songOn = $true; $script:songAt = $now; return $first }
-  if ($script:songOn -and ($now - $script:songAt).TotalSeconds -gt 30) { $script:songOn = $false }
-  return $false
+$songAt = [DateTime]::MinValue
+function Test-Song($title, $now) {   # true once per opening: new again after over 5 s out of front, whatever was there (popups are shorter)
+  if ($title -notmatch $songRx) { return $false }
+  $first = ($now - $script:songAt).TotalSeconds -gt 5; $script:songAt = $now
+  return $first
 }
 Add-Type @"
 using System;

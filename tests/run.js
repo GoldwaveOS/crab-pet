@@ -369,15 +369,20 @@ function req(info, method, route, body, headers = {}) {
     assert.strictEqual(new (require('../app/core/config').Config)(fs.mkdtempSync(path.join(tmp, 'egg-'))).get('egg'), true);
   });
 
-  await test('one signal per opening: popups and short tab switches do not repeat it', () => {
+  await test('a return counts once the title was out of front for over 5 seconds; popups and quick switches do not', () => {
     if (process.platform !== 'win32') return;
     const src = fs.readFileSync(path.join(ROOT, 'app', 'core', 'ps', 'watch.ps1'), 'utf8').replace(/\r\n/g, '\n');
     const song = 'It Has To Be This Way - YouTube'; const other = 'Cats - YouTube';
-    const steps = [[other, 0], [song, 1], ['', 2], [song, 3], [other, 20], [song, 25], [other, 60], [song, 61]];      // [title, second]
-    const script = [/\$songRx = '.*'/.exec(src)[0], '$songOn = $false; $songAt = [DateTime]::MinValue', /function Test-Song[\s\S]*?\n\}/.exec(src)[0], '$t0 = Get-Date',
+    const steps = [                                                         // [title in the browser in front, second, signal]
+      [other, 0, 0], [song, 1, 1], ['', 2, 0], [song, 3, 0], [song, 7, 0], [song, 11, 0],  // a popup, then watching on
+      [song, 600, 1],                                                       // back to the same tab from another program
+      ['youtube.com/watch', 601, 0], [song, 603, 0],                        // the same retry is not counted twice
+      [other, 610, 0], [song, 623, 1],                                      // another tab for a while
+      [other, 624, 0], [song, 627, 0]];                                     // a quick look elsewhere
+    const script = [/\$songRx = '.*'/.exec(src)[0], /^.*\$songAt = \[DateTime\]::MinValue.*$/m.exec(src)[0], /function Test-Song[\s\S]*?\n\}/.exec(src)[0], '$t0 = Get-Date',
       ...steps.map(([t, sec]) => "[int](Test-Song '" + t + "' $t0.AddSeconds(" + sec + '))')].join('\n');
     const out = require('child_process').execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(script, 'utf16le').toString('base64')], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-    assert.deepStrictEqual(out.trim().split(/\s+/).join(''), '01000001');
+    assert.strictEqual(out.trim().split(/\s+/).join(''), steps.map((s) => s[2]).join(''));
   });
 
   console.log('config');

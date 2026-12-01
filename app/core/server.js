@@ -121,7 +121,7 @@ function probe(bin) {
 const EventEmitter = require('events');
 
 class PetServer extends EventEmitter {
-  constructor({ home, brain, config, version = '1.0.0', cleanEnv }) {
+  constructor({ home, brain, config, version = '1.0.1', cleanEnv }) {
     super();
     this.home = home; this.brain = brain; this.config = config; this.version = version;
     this.cleanEnv = cleanEnv || (() => Object.assign({}, process.env));
