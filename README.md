@@ -26,8 +26,8 @@ Claude Code plugin (hooks, an MCP channel and a skill) plus a desktop app, not a
 ## Install (Windows 10 / 11)
 
 1. Download the repository archive (**Code → Download ZIP**) or a build from **Releases**, and extract it.
-2. Double-click `Install.cmd`. The files are not signed: if Windows SmartScreen appears, choose *More info → Run
-   anyway*, or read `install.ps1` first.
+2. Double-click `Install.cmd`. The files are not signed, so Windows may warn you: click *Run* in *Open File – Security
+   Warning*, or *More info → Run anyway* in the SmartScreen window. You can read `install.ps1` first.
 3. The installer adds Node.js if it is missing (through winget), copies the pet to `%USERPROFILE%\crab-pet`, registers
    Claude Code hooks in `~/.claude/settings.json` (a `.bak` copy is made) and starts the crab. The first start downloads
    Electron (about 160 MB), so give it a minute.

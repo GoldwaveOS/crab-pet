@@ -14,15 +14,21 @@ if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
     Write-Host 'winget is not available. Install Node.js LTS from https://nodejs.org , then run this installer again.' -ForegroundColor Red
     Pause-Exit 1
   }
-  winget install OpenJS.NodeJS.LTS --accept-package-agreements --accept-source-agreements
+  # --source: a fresh Windows may fail to open the msstore source, and winget then refuses to choose one
+  winget install OpenJS.NodeJS.LTS --source winget --accept-package-agreements --accept-source-agreements
+  $wingetExit = $LASTEXITCODE
   $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
   if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
-    Write-Host 'Node.js was installed, but this window cannot see it yet. Close this window and run the installer once more.' -ForegroundColor Yellow
+    if ($wingetExit -ne 0) {
+      Write-Host "Node.js could not be installed (winget error $wingetExit). Install Node.js LTS from https://nodejs.org , then run this installer again." -ForegroundColor Red
+    } else {
+      Write-Host 'Node.js was installed, but this window cannot see it yet. Close this window and run the installer once more.' -ForegroundColor Yellow
+    }
     Pause-Exit 1
   }
 }
 if ([version]((node -v) -replace '^v|-.*$', '') -lt [version]'22.12.0') {
-  Write-Host ('Node.js ' + (node -v) + ' is too old: 22.12 or newer is needed. Run "winget upgrade OpenJS.NodeJS.LTS", then this installer again.') -ForegroundColor Red
+  Write-Host ('Node.js ' + (node -v) + ' is too old: 22.12 or newer is needed. Run "winget upgrade OpenJS.NodeJS.LTS --source winget", then this installer again.') -ForegroundColor Red
   Pause-Exit 1
 }
 Write-Host ('Node.js ' + (node -v)) -ForegroundColor Green

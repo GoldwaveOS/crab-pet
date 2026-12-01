@@ -893,6 +893,28 @@ function req(info, method, route, body, headers = {}) {
     assert.strictEqual(server.channels.size, 0); server.stop();
   });
 
+  console.log('installer');
+  await test('Node.js comes from the winget source; a failed install is reported as a failure', () => {
+    if (process.platform !== 'win32') return;
+    const src = fs.readFileSync(path.join(ROOT, 'install.ps1'), 'utf8'); const part = src.split('# 2.')[0];
+    assert.ok(part !== src, 'marker of section 2');
+    // only the Node.js part runs, with winget and node faked: nothing is installed or copied
+    const run = (code, nodeAfter) => {
+      const fake = ['function Read-Host {}', '$global:ran = $false', "function node { 'v22.12.0' }",
+        "function Get-Command($Name) { if ($Name -eq 'winget' -or ($global:ran -and " + (nodeAfter ? '$true' : '$false') + ')) { $true } }',
+        "function winget { Write-Host ('winget ' + ($args -join ' ')); $global:ran = $true; $global:LASTEXITCODE = " + code + ' }'].join('\n');
+      const file = path.join(fs.mkdtempSync(path.join(tmp, 'inst-')), 'part.ps1'); fs.writeFileSync(file, '﻿' + fake + '\n' + part);
+      return spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', file], { encoding: 'utf8' });
+    };
+    const failed = run(-1978335138, false);
+    assert.match(failed.stdout, /winget install OpenJS\.NodeJS\.LTS .*--source winget/);
+    assert.ok(!/was installed/.test(failed.stdout), 'no false success: ' + failed.stdout);
+    assert.match(failed.stdout, /could not be installed[\s\S]*nodejs\.org/); assert.strictEqual(failed.status, 1);
+    const hidden = run(0, false); assert.match(hidden.stdout, /cannot see it yet/); assert.strictEqual(hidden.status, 1);
+    const present = run(-1978335189, true); assert.match(present.stdout, /Node\.js v22\.12\.0/); assert.strictEqual(present.status, 0, present.stdout + present.stderr);
+    for (const cmd of src.match(/winget (install|upgrade) [^\r\n"]*/g)) assert.ok(cmd.includes('--source winget'), cmd);
+  });
+
   console.log('plugin structure');
   await test('manifest, marketplace, hooks, animations and sprites are consistent', () => {
     const j = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
