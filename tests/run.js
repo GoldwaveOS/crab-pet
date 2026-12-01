@@ -545,6 +545,35 @@ function req(info, method, route, body, headers = {}) {
     assert.strictEqual(G.attach(drop, { l: -32000, t: -32000, r: -31840, b: -31972 }, sc), null, 'minimised window');
     const edge = G.attach(Object.assign({}, drop, { y: 300 - H + 2 * sc - 80 }), win, sc); assert.ok(edge && edge.y === 300 - H + 2 * sc, 'up to ~90 px above still counts');
   });
+  await test('a falling pet lands on the first window top it passes, and only on edges that can be seen', () => {
+    const G = require('../app/core/glue'); const sc = 3; const H = 318; const foot = H - 2 * sc;
+    const at = (feetY) => feetY - foot;                                                              // window y that puts the feet there
+    const pet = (feetY, x = 400) => ({ x, y: at(feetY), width: 320, height: H });                    // centre = x + 160
+    const win = (h, l, t, r, b, extra) => Object.assign({ h, l, t, r, b }, extra); const A = win(1, 300, 400, 900, 700);
+    const fall = (from, to, wins) => G.catchFall(pet(from), at(to), wins, sc, 60);
+    assert.deepStrictEqual(fall(100, 420, [A]), { hwnd: '1', dx: 100, dy: -foot, y: at(400) });
+    assert.strictEqual(fall(100, 380, [A]), null, 'not there yet');
+    assert.strictEqual(fall(450, 480, [A]), null, 'already below the edge: falls past, never jumps up');
+    assert.ok(fall(401, 420, [A]), 'a pixel of rounding still counts as standing on it');
+    assert.strictEqual(G.catchFall(pet(100, 900), at(420), [A], sc, 60), null, 'beside the window');
+    assert.strictEqual(fall(100, 800, [win(2, 300, 600, 900, 900), A]).hwnd, '1', 'the first one on the way down');
+    const front = win(3, 300, 350, 900, 800, { skip: true });
+    assert.strictEqual(fall(100, 790, [front, A, win(2, 300, 600, 900, 900)]), null, 'hidden edges, and excluded programs, catch nothing');
+    assert.strictEqual(fall(360, 900, [front, win(4, 300, 850, 900, 1000)]).hwnd, '4', 'an edge showing below the front window does');
+    assert.strictEqual(fall(100, 420, [A, front]).hwnd, '1', 'a window behind hides nothing');
+    assert.strictEqual(fall(100, 420, [win(5, 500, 400, 640, 480)]), null, 'tiny window');
+    assert.strictEqual(fall(0, 90, [win(6, 300, 30, 900, 500)]), null, 'no room for the crab above it (maximised, snapped to the top)');
+  });
+  await test('the fall ends where the catch says, a held pet is never asked, and the landing pose survives being glued', () => {
+    const base = rctx({ pos: { x: 700, y: 100 } }); const calls = [];
+    const ctx = Object.assign({}, base, { catch: (x, from, to) => { calls.push([x, from, to]); return to >= 250 ? { y: 250, hwnd: '7' } : null; } });
+    const r = new Roamer({ rng: () => 0.5, now: 1000 }); let pos = base.pos; let t = 1000; let o;
+    for (let i = 0; i < 60 && !(o && o.perch); i++) { t += 33; o = r.step(t, Object.assign({}, ctx, { pos })); pos = { x: o.x, y: o.y }; }
+    assert.deepStrictEqual([o.y, o.anim, o.perch && o.perch.hwnd], [250, 'land', '7']);
+    assert.ok(calls[0][1] === 100 && calls.every(([, a, b], i) => b >= a && (!i || a === calls[i - 1][2])), 'asked about each stretch fallen, without gaps');
+    t += 33; o = r.step(t, Object.assign({}, ctx, { pos, canWalk: false, perched: true })); assert.deepStrictEqual([o.y, o.anim, o.perch], [250, 'land', undefined]);
+    calls.length = 0; simulate(new Roamer({ rng: () => 0.5, now: 1000 }), Object.assign({}, ctx, { dragging: true }), 3000); assert.strictEqual(calls.length, 0, 'carried past a window: nothing grabs it');
+  });
   await test('roaming never keeps pushing against a wall: stuck detection turns it around, both sides get visited', () => {
     let seed = 21; const rng = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     const floor = new Roamer().floorY(rctx()); const r = new Roamer({ rng, now: 1000 }); const ctx = rctx({ pos: { x: 600, y: floor } });

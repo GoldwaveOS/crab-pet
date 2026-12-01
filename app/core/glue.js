@@ -16,5 +16,16 @@ function attach(pet, rect, scale) {
   const y = rect.t - pet.height + 2 * scale;                                                // snap the feet exactly onto the edge (the only adjustment)
   return { dx: pet.x - rect.l, dy: y - rect.t, y };
 }
+// A falling pet lands on the first window top its feet pass between pet.y and toY. Only edges that can be seen count: not
+// covered by a window higher in the z-order, and low enough on the screen (minTop) for the crab to fit above.
+// wins: top-most first, in DIP; skip = never sit on it (it still covers what is behind). Returns a glue like attach(), or null.
+function catchFall(pet, toY, wins, scale, minTop) {
+  const foot = pet.height - 2 * scale; const cx = pet.x + pet.width / 2; const over = (w, y) => cx >= w.l && cx < w.r && y >= w.t && y < w.b;
+  const hits = wins.filter((w, i) => !w.skip && w.r - w.l >= 200 && w.b - w.t >= 100 && w.t >= minTop && cx >= w.l && cx < w.r &&
+    w.t >= pet.y + foot - 2 && w.t <= toY + foot && !wins.slice(0, i).some((front) => over(front, w.t)));
+  if (!hits.length) return null;
+  const w = hits.reduce((a, b) => (b.t < a.t ? b : a)); const y = Math.round(w.t - foot);
+  return { hwnd: String(w.h), dx: pet.x - w.l, dy: y - w.t, y };
+}
 const follow = (g, rect) => ({ x: Math.round(rect.l + g.dx), y: Math.round(rect.t + g.dy) });
-module.exports = { attach, follow, NEAR };
+module.exports = { attach, catchFall, follow, NEAR };

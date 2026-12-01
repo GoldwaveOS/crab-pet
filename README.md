@@ -152,7 +152,8 @@ Right-click → **Look**: 9 colours, hats (cap, party hat, top hat, crown, wizar
 Right-click → **Behaviour**:
 
 * **Wander around the desktop**: walks sideways along the bottom of the screen, hops, and falls to the floor if dropped.
-* **Walk between monitors** and **Sit on windows**.
+* **Walk between monitors** and **Sit on windows**: drop the crab onto the top edge of a window, or above it: with
+  wandering on, it lands on the first window it meets while falling.
 * Alive even when it stays put: it yawns, looks around, waves and dances.
 * **Memes from the pocket** every 7–18 minutes: pictures from imgflip's public list and your own from
   `~/.claude-pet/my-memes/`.

@@ -31,8 +31,8 @@ class Roamer {
   note(ev, x) { this.log.push({ t: Math.round(this.last), ev, x: Math.round(x), dir: this.dir, lim: this.lastLim }); if (this.log.length > 30) this.log.shift(); }
   diag() { return { state: this.state, target: this.target, dir: this.dir, speed: this.speed, lim: this.lastLim, blockedRun: this.blockedRun, coolUntil: this.coolUntil, log: this.log }; }
 
-  // ctx: {pos:{x,y}, size:{width,height}, area:{x,y,width,height}, scale, canWalk, idle, dragging}
-  // returns {x, y, anim, dir}; x/y equal ctx.pos unless the pet is walking / falling right now.
+  // ctx: {pos:{x,y}, size:{width,height}, area:{x,y,width,height}, scale, canWalk, idle, dragging, perched, catch(x, fromY, toY)}
+  // returns {x, y, anim, dir}; x/y equal ctx.pos unless the pet is walking / falling right now. perch: what catch() returned.
   step(now, ctx) {
     const dt = Math.min(100, Math.max(0, now - this.last)) / 1000; this.last = now;
     const ax = ctx.pos.x; const ay = ctx.pos.y;
@@ -44,7 +44,7 @@ class Roamer {
 
     // Walking / falling / climbing is only allowed while roaming is on and nothing holds the pet (glued to a window, pinned, looking for a window):
     // when that changes in the middle of a motion, the motion is cancelled on the spot.
-    if (!ctx.canWalk && (this.state === 'fall' || this.state === 'climb' || this.state === 'walk' || this.state === 'land')) { this.state = 'rest'; this.anim = null; this.cmd = null; this.vy = 0; this.until = now + 1500; }
+    if (!ctx.canWalk && (this.state === 'fall' || this.state === 'climb' || this.state === 'walk' || (this.state === 'land' && !ctx.perched))) { this.state = 'rest'; this.anim = null; this.cmd = null; this.vy = 0; this.until = now + 1500; }
     // Somebody else moved the window while we were walking / falling (or a wall is in the way): stop, never fight it.
     if (this.cmd && (this.state === 'walk' || this.state === 'fall')) {
       const off = Math.abs(ax - this.cmd.x) + (this.state === 'fall' ? 0 : Math.abs(ay - this.cmd.y));
@@ -68,11 +68,12 @@ class Roamer {
     if (ctx.canWalk && this.state !== 'fall' && ay < floor - 2) { this.state = 'fall'; this.vy = 0; this.cmd = null; }
     if (this.state === 'fall') {
       if (!this.cmd) this.cmd = { x: ax, y: ay };
-      this.vy = Math.min(1700, this.vy + 1700 * dt); this.cmd.y += this.vy * dt;
+      const from = this.cmd.y; this.vy = Math.min(1700, this.vy + 1700 * dt); this.cmd.y += this.vy * dt;
       let x = ax;                                                                   // pulled back onto the screen while falling
       if (x < lim.min) x = lim.min; else if (x > lim.max) x = lim.max;
       this.cmd.x = x;
-      if (this.cmd.y >= floor) { this.cmd.y = floor; this.vy = 0; this.state = 'land'; this.until = now + (this.dur.land || 420); this.anim = 'land'; const y = this.cmd.y; this.cmd = null; return res(x, y); }
+      const perch = ctx.catch && ctx.catch(x, from, Math.min(this.cmd.y, floor));      // something to land on before the floor
+      if (perch || this.cmd.y >= floor) { this.vy = 0; this.state = 'land'; this.until = now + (this.dur.land || 420); this.anim = 'land'; this.cmd = null; return perch ? Object.assign(res(x, perch.y), { perch }) : res(x, floor); }
       this.anim = 'carried'; return res(this.cmd.x, this.cmd.y);
     }
     // Slide back in only if the CRAB itself is off the screen (the window has 40+ px of empty margin, and the user may park the crab at an edge)

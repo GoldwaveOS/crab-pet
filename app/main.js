@@ -366,7 +366,15 @@ function followGlue() {
   const w = winList.find((x) => String(x.h) === glueState.hwnd);
   if (!w) { glueState = null; return; }                                                   // the window closed / was minimised: the pet stays where it is
   let rect; try { rect = toDipRect(w); } catch (_) { return; }
+  if (rect.t < screen.getDisplayMatching(petWin.getBounds()).workArea.y + 10 * config.get('scale')) { glueState = null; return; }   // maximised under the pet: let go, or it leaves the screen
   const p = glue.follow(glueState, rect); const b = petWin.getBounds(); if (p.x !== b.x || p.y !== b.y) movePet(p.x, p.y, 'glue');
+}
+// Asked on every frame of a fall (never while the pet is held): is there a window top on this stretch?
+function catchWindow(pet, toY) {
+  if (!config.get('sitOnWindows') || !winList.length) return null;
+  const sc = config.get('scale'); const minTop = screen.getDisplayMatching(petWin.getBounds()).workArea.y + 20 * sc;
+  let wins; try { wins = winList.map((w) => Object.assign({}, w, toDipRect(w), { skip: NO_PERCH.test(w.p || '') })); } catch (_) { return null; }
+  return glue.catchFall(pet, toY, wins, sc, minTop);
 }
 // Called the moment the user lets go of the pet. Decided right now from the window list we already have: no waiting, no hanging in the air.
 function startPerch() {
@@ -404,9 +412,10 @@ function startRoam() {
     const b = petWin.getBounds(); const sf = surfaceCtx(b); const area = sf.area;
     const held = petHold && Date.now() - petHoldAt < 6000;                        // cursor on the crab / button pressed: stand still
     const idle = brain.current === 'idle' && !(chatWin && chatWin.isVisible()) && !gameOpen() && permCount === 0 && !held;
-    const r = roamer.step(Date.now(), { pos: { x: b.x, y: b.y }, size: { width: b.width, height: b.height }, area, surfaceY: sf.surfaceY, range: sf.range, scale: config.get('scale'), canWalk: !!config.get('roam') && !outing && !nanoTimer && !memeBusy && !config.get('pinned') && !glueState, idle, dragging: !!drag });
+    const r = roamer.step(Date.now(), { pos: { x: b.x, y: b.y }, size: { width: b.width, height: b.height }, area, surfaceY: sf.surfaceY, range: sf.range, scale: config.get('scale'), canWalk: !!config.get('roam') && !outing && !nanoTimer && !memeBusy && !config.get('pinned') && !glueState, idle, dragging: !!drag, perched: !!glueState, catch: (x, from, to) => catchWindow({ x, y: from, width: b.width, height: b.height }, to) });
     const nx = Math.round(r.x); const ny = Math.round(r.y);
     if (nx !== b.x || ny !== b.y) movePet(nx, ny, 'roam');                // movePet sends the wanted size itself
+    if (r.perch) glueState = r.perch;                                     // landed on a window: from now on it moves with it
     if (!roamer.locked) sendLoco(r.anim, r.dir);
   }, 33);
 }
