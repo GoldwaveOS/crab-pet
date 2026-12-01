@@ -1,6 +1,7 @@
 {
 "name": "Français",
 "ui": {
+"menuEgg": "Vérification du titre du navigateur",
 "menuSize": "Taille", "unitMin": " min", "unitSec": " s", "gameYourTurnPlain": "À toi",
 "chessTurn": "À toi (blancs)", "chessCheck": "Échec ! À toi", "chessPet": "Le crabe réfléchit…", "chessMate": "Échec et mat ! Tu gagnes 🎉", "chessMatedYou": "Échec et mat. Le crabe gagne !", "chessStale": "Pat : partie nulle", "chess50": "Nulle par la règle des 50 coups", "chessIns": "Nulle : matériel insuffisant", "chessPetCheck": "Le crabe fait échec",
 "shipsMine": "Ta flotte", "shipsEnemy": "Flotte du crabe", "shipsShuffle": "Replacer", "shipsYours": "Ton tir : clique sur la grille du crabe", "shipsAgain": "Touché ! Tire encore", "shipsSunk": "Coulé !", "shipsMiss": "À l'eau. Au crabe de jouer", "shipsPetHit": "Le crabe touche…", "shipsPetSunk": "Le crabe a coulé ton bateau", "shipsPetMiss": "Le crabe a raté. À toi",

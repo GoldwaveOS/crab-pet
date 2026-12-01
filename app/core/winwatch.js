@@ -1,6 +1,7 @@
 'use strict';
 // Windows-only watchers (PowerShell + user32 / UI Automation, no native node modules).
-//   WinWatch: Claude Desktop window presence/position + foreground window (process name & rect only, never titles)
+//   WinWatch: Claude Desktop window presence/position + foreground window (process name & rect only; the one exception
+//             is the easter egg in ps/watch.ps1, which checks a browser title for one song and passes on only a signal)
 //   UiaWatch: best-effort "Claude is writing" detection in the regular chat
 const { spawn } = require('child_process');
 const path = require('path');
@@ -27,7 +28,8 @@ class PsWatcher extends EventEmitter {
     });
     this.child.stderr.setEncoding('utf8');
     this.child.stderr.on('data', (d) => this.emit('log', 'stderr: ' + d.trim()));
-    this.child.on('exit', (code) => { this.child = null; this.emit('log', this.script + ' exited ' + code); });
+    const child = this.child;                         // a restart may already have replaced it when it reports its exit
+    child.on('exit', (code) => { if (this.child === child) this.child = null; this.emit('log', this.script + ' exited ' + code); });
     this.child.on('error', (e) => this.emit('log', 'spawn error: ' + e.message));
   }
   stop() { if (this.child) { try { this.child.kill(); } catch (_) {} this.child = null; } }

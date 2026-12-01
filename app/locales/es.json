@@ -1,6 +1,7 @@
 {
 "name": "Español",
 "ui": {
+"menuEgg": "Comprobar el título del navegador",
 "menuSize": "Tamaño", "unitMin": " min", "unitSec": " s", "gameYourTurnPlain": "Te toca",
 "chessTurn": "Te toca (blancas)", "chessCheck": "¡Jaque! Te toca", "chessPet": "El cangrejo está pensando…", "chessMate": "¡Jaque mate! Has ganado 🎉", "chessMatedYou": "Jaque mate. ¡Gana el cangrejo!", "chessStale": "Ahogado: tablas", "chess50": "Tablas por la regla de las 50 jugadas", "chessIns": "Tablas: material insuficiente", "chessPetCheck": "El cangrejo da jaque",
 "shipsMine": "Tu flota", "shipsEnemy": "Flota del cangrejo", "shipsShuffle": "Recolocar", "shipsYours": "Tu disparo: haz clic en el campo del cangrejo", "shipsAgain": "¡Tocado! Dispara otra vez", "shipsSunk": "¡Hundido!", "shipsMiss": "Agua. Turno del cangrejo", "shipsPetHit": "El cangrejo acierta…", "shipsPetSunk": "El cangrejo ha hundido tu barco", "shipsPetMiss": "El cangrejo ha fallado. Te toca",

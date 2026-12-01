@@ -60,7 +60,9 @@
   window.api.onInput((i) => { engine.setInput(i.progress, i.active); typingUntil = i.active ? performance.now() + 1600 : 0; apply(); });
   window.api.onConfig((c) => { engine.setScale(c.scale); setLayout(); });
   let bubbleTimer = 0;
+  let egg = null;                               // the easter egg while it runs
   window.api.onBubble((b) => {
+    if (egg) return;
     clearTimeout(bubbleTimer);
     if (!b || !b.text) { bubble.hidden = true; return; }
     bubble.textContent = b.text; bubble.className = b.kind || ''; bubble.hidden = permEl.hidden ? false : true;
@@ -135,5 +137,28 @@
   });
   window.addEventListener('contextmenu', (e) => { e.preventDefault(); if (overPetEv(e)) { release(); window.api.menu(); } });
   window.api.onInputReset(() => { release(); engine.hover = false; setHold(false); });                  // the menu closed: no press / drag may survive it
+  // ---- easter egg: many little copies of the crab as it looks right now (skin, hat) form a muscular man ----
+  function stopEgg() { if (!egg) return; clearInterval(egg.timer); egg.canvas.remove(); canvas.style.visibility = ''; egg = null; }
+  function startEgg() {
+    stopEgg(); engine.draw();
+    const little = document.createElement('canvas'); little.width = 48; little.height = 40; little.getContext('2d').drawImage(engine.off, 8, 12, 48, 40, 0, 0, 48, 40);
+    const s = engine.scale; const r = canvas.getBoundingClientRect(); const width = document.body.clientWidth; const height = document.body.clientHeight; const dpr = window.devicePixelRatio || 1;
+    const over = document.createElement('canvas'); over.id = 'nano'; over.width = Math.round(width * dpr); over.height = Math.round(height * dpr); over.style.width = width + 'px'; over.style.height = height + 'px';
+    const { cell, parts } = NanoShow.plan({ width, height, from: { x: r.left + 8 * s, y: r.top + 18 * s, w: 40 * s, h: 28 * s } });
+    const g = over.getContext('2d'); const t0 = performance.now(); const w = cell * 1.4; const h = w * 40 / 48;
+    document.body.appendChild(over); canvas.style.visibility = 'hidden'; bubble.hidden = true;
+    const frame = () => {
+      const t = performance.now() - t0; if (NanoShow.phase(t) === 'done') return stopEgg();
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, width, height); g.imageSmoothingEnabled = false;
+      for (const p of parts) { const q = NanoShow.at(p, t); g.drawImage(little, q.x - (w - cell) / 2, q.y - (h - cell) / 2, w, h); }
+      if (NanoShow.phase(t) === 'pose') {
+        const jolt = t - NanoShow.GATHER < 600 ? Math.sin(t / 18) * 3 : 0;
+        g.font = 'bold 22px Consolas, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+        g.lineWidth = 6; g.strokeStyle = '#1a1412'; g.strokeText(NanoShow.WORDS, width / 2 + jolt, 22); g.fillStyle = '#ffd166'; g.fillText(NanoShow.WORDS, width / 2 + jolt, 22);
+      }
+    };
+    egg = { canvas: over, timer: setInterval(frame, 33) }; frame();
+  }
+  window.api.onNano((on) => (on ? startEgg() : stopEgg()));
   window.__engine = engine;
 })();

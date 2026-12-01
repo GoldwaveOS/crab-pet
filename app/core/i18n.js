@@ -1,6 +1,7 @@
 'use strict';
 const T = {
   en: {
+    menuEgg: 'Browser title check',
     menuSize: 'Size', unitMin: 'm', unitSec: 's', gameYourTurnPlain: 'Your move',
     chessTurn: 'Your move (white)', chessCheck: 'Check! Your move', chessPet: 'The crab is thinking…', chessMate: 'Checkmate! You win 🎉', chessMatedYou: 'Checkmate. The crab wins!', chessStale: 'Stalemate: draw', chess50: 'Draw by the 50-move rule', chessIns: 'Draw: not enough pieces', chessPetCheck: 'The crab gives check',
     shipsMine: 'Your fleet', shipsEnemy: "Crab's fleet", shipsShuffle: 'Shuffle', shipsYours: "Your shot: click the crab's field", shipsAgain: 'Hit! Shoot again', shipsSunk: 'Sunk!', shipsMiss: "Miss. Crab's turn", shipsPetHit: 'The crab hits…', shipsPetSunk: 'The crab sank your ship', shipsPetMiss: 'The crab missed. Your turn',
@@ -25,6 +26,7 @@ const T = {
     menuWindows: 'React to window switching', menuSleep: 'Go to sleep', menuQuit: 'Quit Crab Pet', menuDesktop: 'Attach to Claude Desktop', menuChatDetect: 'Detect chat replies (experimental)',
   },
   ru: {
+    menuEgg: 'Проверка заголовка браузера',
     menuSize: 'Размер', unitMin: ' мин', unitSec: ' с', gameYourTurnPlain: 'Ваш ход',
     chessTurn: 'Ваш ход (белые)', chessCheck: 'Шах! Ваш ход', chessPet: 'Краб думает…', chessMate: 'Мат! Вы победили 🎉', chessMatedYou: 'Вам мат. Краб победил!', chessStale: 'Пат: ничья', chess50: 'Ничья по правилу 50 ходов', chessIns: 'Ничья: мало фигур', chessPetCheck: 'Краб объявил шах',
     shipsMine: 'Ваш флот', shipsEnemy: 'Флот краба', shipsShuffle: 'Перемешать', shipsYours: 'Ваш выстрел — клик по полю краба', shipsAgain: 'Попал! Стреляйте ещё', shipsSunk: 'Потопил!', shipsMiss: 'Мимо. Ход краба', shipsPetHit: 'Краб попал…', shipsPetSunk: 'Краб потопил ваш корабль', shipsPetMiss: 'Краб промахнулся. Ваш ход',

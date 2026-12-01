@@ -1,6 +1,7 @@
 {
 "name": "العربية",
 "ui": {
+"menuEgg": "فحص عنوان المتصفح",
 "menuSize": "الحجم", "unitMin": " د", "unitSec": " ث", "gameYourTurnPlain": "دورك",
 "chessTurn": "دورك (الأبيض)", "chessCheck": "كش! دورك", "chessPet": "السرطان يفكّر…", "chessMate": "كش مات! فزت 🎉", "chessMatedYou": "كش مات. فاز السرطان!", "chessStale": "جمود: تعادل", "chess50": "تعادل بقاعدة الخمسين نقلة", "chessIns": "تعادل: القطع لا تكفي", "chessPetCheck": "السرطان يقول كش",
 "shipsMine": "أسطولك", "shipsEnemy": "أسطول السرطان", "shipsShuffle": "إعادة الترتيب", "shipsYours": "طلقتك: انقر على ساحة السرطان", "shipsAgain": "إصابة! أطلق مرة أخرى", "shipsSunk": "غرقت!", "shipsMiss": "أخطأت. دور السرطان", "shipsPetHit": "السرطان أصاب…", "shipsPetSunk": "أغرق السرطان سفينتك", "shipsPetMiss": "أخطأ السرطان. دورك",

@@ -15,6 +15,7 @@ const { Commentator } = require('./core/commentary');
 const { Achievements, streakOf } = require('./core/achievements');
 const i18n = require('./core/i18n');
 const { LOCALES } = require('./core/locales');
+const { TOTAL: NANO_MS } = require('./renderer/nano');
 const { workLine } = require('./core/summary');
 const { BeachBall } = require('./core/ball');
 const { keepPresses } = require('./core/presses');
@@ -47,6 +48,7 @@ let memeBusy = false; let memeAbort = false; let memeDismissed = false; let meme
 let winListWatch = null; let winList = []; let glueState = null;
 let stopSpoken = false; let crownTimer = 0;   // the task summary owns the bubble at Stop; the victory crown
 let ball = null;                  // {sim, win, outing, loop}: the beach ball game
+let nanoTimer = 0;                // set while the easter egg runs
 let outing = null;                // {kind, home, glue}: the pet has left its spot for a while and will come back
 const moveLog = [];
 // Electron on Windows with fractional display scaling (125% / 150%) can GROW a frameless window a little on every move.
@@ -275,7 +277,8 @@ function setHidden(v) { hidden = v; syncVisibility(); buildTray(); }
 
 const AT_CLAUDE = /^(claude|windowsterminal|openconsole|conhost|cmd|powershell|pwsh)$/i;     // where a permission question can be answered
 function onWatchEvent(e) {
-  if (e.k === 'app') {
+  if (e.k === 'song') { if (config.get('egg') && Math.random() < 0.5) nanoShow(); }      // half the time
+  else if (e.k === 'app') {
     desk.present = !!e.present; desk.min = !!e.min;
     if (e.present) { desk.seen = true; desk.floating = false; desk.rect = { l: e.l, t: e.t, r: e.r, b: e.b }; }
     syncVisibility();
@@ -299,9 +302,14 @@ function onWatchEvent(e) {
 function startWatchers() {
   const fallback = () => setTimeout(() => { if (desktopWanted() && !desk.seen) { desk.floating = true; syncVisibility(); } }, config.get('desktopFallbackSec') * 1000);
   if (process.platform !== 'win32') { if (desktopWanted()) fallback(); return; }
-  if (config.get('desktopMode') || config.get('trackWindows')) { winwatch.on('event', onWatchEvent); winwatch.on('log', (m) => console.error('[watch]', m)); winwatch.start(); }
+  const full = config.get('desktopMode') || config.get('trackWindows');            // started for the egg alone: nothing else may change
+  winwatch.on('event', (e) => { if (full || e.k === 'song') onWatchEvent(e); }); winwatch.on('log', (m) => console.error('[watch]', m)); startWinWatch();
   startUia();
   fallback();
+}
+function startWinWatch() {
+  winwatch.stop(); winwatch.env = { PET_EGG: config.get('egg') ? '1' : '0' };
+  if (config.get('desktopMode') || config.get('trackWindows') || config.get('egg')) winwatch.start();
 }
 function startUia() {
   if (process.platform !== 'win32' || !(config.get('desktopMode') && config.get('chatDetect'))) return;
@@ -344,7 +352,7 @@ function sendLoco(anim, dir, force) {               // force: show it even while
   if (key !== lastLoco) { lastLoco = key; sendPet('loco', { anim: anim || null, dir: dir || 1, force: !!force }); }
 }
 const NO_PERCH = /^(explorer|electron|searchhost|shellexperiencehost|startmenuexperiencehost|textinputhost|lockapp|dwm|taskmgr|applicationframehost)$/i;
-function canSpeak() { return !!petWin && petWin.isVisible() && !(chatWin && chatWin.isVisible()) && permCount === 0 && !memeBusy && !gameOpen() && !ball; }
+function canSpeak() { return !!petWin && petWin.isVisible() && !(chatWin && chatWin.isVisible()) && permCount === 0 && !memeBusy && !gameOpen() && !ball && !nanoTimer; }
 // Where does the pet stand? The floor of the monitor under it (or one big area when walking between monitors), or the top of the active window.
 // Window list watcher: only runs while "sit on windows" is on.
 function ensureWinList() {
@@ -396,7 +404,7 @@ function startRoam() {
     const b = petWin.getBounds(); const sf = surfaceCtx(b); const area = sf.area;
     const held = petHold && Date.now() - petHoldAt < 6000;                        // cursor on the crab / button pressed: stand still
     const idle = brain.current === 'idle' && !(chatWin && chatWin.isVisible()) && !gameOpen() && permCount === 0 && !held;
-    const r = roamer.step(Date.now(), { pos: { x: b.x, y: b.y }, size: { width: b.width, height: b.height }, area, surfaceY: sf.surfaceY, range: sf.range, scale: config.get('scale'), canWalk: !!config.get('roam') && !outing && !memeBusy && !config.get('pinned') && !glueState, idle, dragging: !!drag });
+    const r = roamer.step(Date.now(), { pos: { x: b.x, y: b.y }, size: { width: b.width, height: b.height }, area, surfaceY: sf.surfaceY, range: sf.range, scale: config.get('scale'), canWalk: !!config.get('roam') && !outing && !nanoTimer && !memeBusy && !config.get('pinned') && !glueState, idle, dragging: !!drag });
     const nx = Math.round(r.x); const ny = Math.round(r.y);
     if (nx !== b.x || ny !== b.y) movePet(nx, ny, 'roam');                // movePet sends the wanted size itself
     if (!roamer.locked) sendLoco(r.anim, r.dir);
@@ -405,7 +413,7 @@ function startRoam() {
 
 // ---------------------------------------------------------------- memes from the pocket
 function memeAllowed() {
-  return !!petWin && petWin.isVisible() && brain.current === 'idle' && !memeBusy && !outing && !(chatWin && chatWin.isVisible()) && !gameOpen() && permCount === 0 && !drag;
+  return !!petWin && petWin.isVisible() && brain.current === 'idle' && !memeBusy && !outing && !nanoTimer && !(chatWin && chatWin.isVisible()) && !gameOpen() && permCount === 0 && !drag;
 }
 function scheduleMeme(delayMs) {
   clearTimeout(memeTimer);
@@ -513,6 +521,7 @@ function menuTemplate() {
       { type: 'separator' },
       { label: tr('menuSound'), submenu: ['off', 'important', 'all'].map((m) => ({ label: tr({ off: 'soundOff', important: 'soundImportant', all: 'soundAll' }[m]), type: 'radio', checked: config.get('sound') === m, click: () => { config.set('sound', m); if (m !== 'off') sendPet('sound', 'chime'); } })) },
       { label: tr('menuToast'), type: 'checkbox', checked: !!config.get('toast'), click: (i) => config.set('toast', i.checked) },
+      ...(process.platform === 'win32' ? [{ label: tr('menuEgg'), type: 'checkbox', checked: !!config.get('egg'), click: (i) => { config.set('egg', i.checked); startWinWatch(); } }] : []),
       { label: tr('menuNag'), type: 'checkbox', checked: !!config.get('nagPermission'), click: (i) => config.set('nagPermission', i.checked) },
       { label: tr('menuPermission'), type: 'checkbox', checked: !!config.get('permissionFromPet'), click: (i) => togglePermission(i) },
       { type: 'separator' },
@@ -567,7 +576,7 @@ function wireIpc() {
   }));
   ipcMain.on('ptr:clickthrough', (e, v) => { if (petWin && e.sender === petWin.webContents) petWin.setIgnoreMouseEvents(v, { forward: true }); });
   ipcMain.on('pet:hold', (e, v) => { if (petWin && e.sender === petWin.webContents) { petHold = !!v; petHoldAt = Date.now(); } });
-  ipcMain.on('drag:start', () => { if (petWin) { endOuting(false); drag = Object.assign(petWin.getBounds(), { t: Date.now() }); stopPerch(); } });
+  ipcMain.on('drag:start', () => { if (petWin) { endNano(); endOuting(false); drag = Object.assign(petWin.getBounds(), { t: Date.now() }); stopPerch(); } });
   ipcMain.on('drag:move', (_e, dx, dy) => {              // dx/dy = mouse movement since the press (as measured in the page)
     if (!petWin || !drag || !Number.isFinite(dx) || !Number.isFinite(dy)) return;
     if (Date.now() - (drag.t || 0) > 3000 && drag.last && Date.now() - drag.last > 3000) { drag = null; return; }
@@ -872,6 +881,16 @@ function stopBall() {
   buildTray();
 }
 
+// ---------------------------------------------------------------- easter egg: "NANOMACHINES SON!"
+function nanoShow() {
+  if (nanoTimer || !petWin || !petWin.isVisible() || outing || memeBusy || guestBusy || ball || permCount > 0 || drag || (chatWin && chatWin.isVisible())) return;
+  roamer.lock(); sendPet('nano', true); playSound('win'); nanoTimer = setTimeout(endNano, NANO_MS + 100);
+}
+function endNano() {
+  if (!nanoTimer) return;
+  clearTimeout(nanoTimer); nanoTimer = 0; sendPet('nano', false); roamer.unlock(Date.now());
+}
+
 // ---------------------------------------------------------------- sticky notes (reminders)
 const NOTES_FILE = path.join(HOME, 'notes.json');
 function loadNotes() { try { const j = readJson(NOTES_FILE); if (Array.isArray(j)) notes = j; } catch (_) {} }
@@ -1008,7 +1027,7 @@ app.whenReady().then(async () => {
   server.on('say', ({ text, ms }) => bubble(text.slice(0, 160), ms, 'info'));
   server.on('reply', onReply);
   server.on('turnDone', () => { if (config.get('showDoneBubble')) bubble(tr('done'), 2200, 'info'); });
-  server.on('permission', (p) => { permCount++; syncVisibility(); sendPet('perm:add', p); playSound('alert'); });
+  server.on('permission', (p) => { endNano(); permCount++; syncVisibility(); sendPet('perm:add', p); playSound('alert'); });
   server.on('permissionDone', ({ id, action, session_id }) => {
     permCount = Math.max(0, permCount - 1); sendPet('perm:done', id); setTimeout(syncVisibility, 300);
     if (action === 'allow' || action === 'deny') brain.clearPerm(session_id);        // answered with the pet's buttons -> no more "!"
@@ -1018,7 +1037,8 @@ app.whenReady().then(async () => {
     else if (c === 'chat') openChat(true); else if (c === 'sleep') brain.sleep(); else if (c === 'wake') brain.wake();
     else if (c === 'meme') memeScene(true);
     else if (c === 'ball') (ball ? stopBall() : startBall());
-    else if (c === 'reload') { config.load(); startUia(); }
+    else if (c === 'nano') nanoShow();
+    else if (c === 'reload') { config.load(); startUia(); startWinWatch(); }
     else if (c === 'call') callPet(); else if (c === 'friend') guestVisit(true); else if (c === 'summary') memeScene(true, 'summary');
     else if (/^note:\d+(\.\d+)?:/.test(c)) { const m = /^note:([\d.]+):(.*)$/.exec(c); addNote(m[2], Number(m[1])); }
     else if (c === 'timer:cancel') cancelTimer();

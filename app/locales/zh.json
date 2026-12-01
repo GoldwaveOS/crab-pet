@@ -1,6 +1,7 @@
 {
 "name": "中文",
 "ui": {
+"menuEgg": "检查浏览器标题",
 "menuSize": "大小", "unitMin": "分", "unitSec": "秒", "gameYourTurnPlain": "轮到你了",
 "chessTurn": "轮到你了（白方）", "chessCheck": "将军！轮到你了", "chessPet": "螃蟹在思考…", "chessMate": "将死！你赢了 🎉", "chessMatedYou": "你被将死了。螃蟹赢了！", "chessStale": "逼和：平局", "chess50": "五十回合规则判和", "chessIns": "平局：子力不足", "chessPetCheck": "螃蟹将军了",
 "shipsMine": "你的舰队", "shipsEnemy": "螃蟹的舰队", "shipsShuffle": "重新排列", "shipsYours": "你开火：点击螃蟹的海域", "shipsAgain": "命中！再打一发", "shipsSunk": "击沉！", "shipsMiss": "没打中。轮到螃蟹", "shipsPetHit": "螃蟹打中了…", "shipsPetSunk": "螃蟹击沉了你的船", "shipsPetMiss": "螃蟹没打中。轮到你了",

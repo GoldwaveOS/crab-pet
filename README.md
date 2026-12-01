@@ -205,7 +205,9 @@ Right-click → **Behaviour**:
 * From hooks the crab receives a short summary (tool name, up to 80 characters of a path or command, no file contents)
   and Claude's final answer; this stays on your computer. With the permission buttons on, it also receives the text of the
   requested command.
-* Of other programs it reads only the process name and window position. To notice a reply in the regular chat it looks
+* Of other programs it reads only the process name and window position, with one exception: it checks the title of the
+  **browser** window in front for one phrase. The title is compared on your computer and not stored or passed on. The
+  check is on by default; *Behaviour → Browser title check* turns it off. To notice a reply in the regular chat it looks
   for the stop button in Claude Desktop through Windows UI Automation.
 * Network use: the one-time Electron download and, if memes are on, pictures from imgflip. No telemetry. Messages you
   write to Claude reach Claude the usual way.
@@ -239,3 +241,7 @@ claude plugin validate .
 ## License
 
 [MIT](LICENSE) for the code. See the note about the character at the top.
+
+## Support
+
+Found a bug? Write to [goldyyos.wave@gmail.com](mailto:goldyyos.wave@gmail.com).

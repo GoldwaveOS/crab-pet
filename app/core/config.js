@@ -35,6 +35,7 @@ const DEFAULTS = {
   claudeBin: 'claude',
   checkers: { w: 0, l: 0, d: 0 },   // score against the crab
   ballBest: 0,             // longest beach ball rally
+  egg: true,               // easter egg: checks the title of the browser in front for one song on YouTube (Windows)
   roam: false,             // let the pet wander along the bottom of the screen on its own
   memes: true, memeMinMin: 7, memeMaxMin: 18,     // pulls a random meme out of its "pocket" every 7-18 minutes
   sound: 'important',      // off | important | all

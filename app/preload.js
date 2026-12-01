@@ -30,6 +30,7 @@ contextBridge.exposeInMainWorld('api', {
   notesClose: () => ipcRenderer.send('notes:close'), onGuestLoco: on('guest:loco'),
   achList: () => ipcRenderer.invoke('ach:list'), achClose: () => ipcRenderer.send('ach:close'),
   onInputReset: on('input-reset'),
+  onNano: on('nano'),
   ballGrab: () => ipcRenderer.send('ball:grab'), ballRelease: () => ipcRenderer.send('ball:release'), ballStop: () => ipcRenderer.send('ball:stop'),
   hold: (v) => ipcRenderer.send('pet:hold', !!v),
   onMemeShow: on('meme:show'), onMemeOut: on('meme:out'), memeReady: (size) => ipcRenderer.send('meme:ready', size), memeDismiss: () => ipcRenderer.send('meme:dismiss'),

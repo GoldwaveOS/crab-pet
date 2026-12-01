@@ -1,6 +1,7 @@
 {
 "name": "हिन्दी",
 "ui": {
+"menuEgg": "ब्राउज़र शीर्षक की जाँच",
 "menuSize": "आकार", "unitMin": " मि", "unitSec": " से", "gameYourTurnPlain": "आपकी बारी",
 "chessTurn": "आपकी चाल (सफ़ेद)", "chessCheck": "शह! आपकी चाल", "chessPet": "केकड़ा सोच रहा है…", "chessMate": "शह और मात! आप जीते 🎉", "chessMatedYou": "शह और मात। केकड़ा जीता!", "chessStale": "चाल बंद: बाज़ी बराबर", "chess50": "50 चालों के नियम से बराबरी", "chessIns": "बराबरी: मोहरे कम हैं", "chessPetCheck": "केकड़े ने शह दी",
 "shipsMine": "आपका बेड़ा", "shipsEnemy": "केकड़े का बेड़ा", "shipsShuffle": "दोबारा सजाएँ", "shipsYours": "आपका निशाना: केकड़े के मैदान पर क्लिक करें", "shipsAgain": "निशाना लगा! फिर चलाएँ", "shipsSunk": "डुबो दिया!", "shipsMiss": "चूक गए। केकड़े की बारी", "shipsPetHit": "केकड़े का निशाना लगा…", "shipsPetSunk": "केकड़े ने आपका जहाज़ डुबो दिया", "shipsPetMiss": "केकड़ा चूक गया। आपकी बारी",

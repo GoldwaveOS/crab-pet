@@ -340,6 +340,46 @@ function req(info, method, route, body, headers = {}) {
     assert.ok(!/lang === 'ru'/.test(fs.readFileSync(path.join(ROOT, 'app', 'main.js'), 'utf8')), 'main.js');
   });
 
+  console.log('easter egg');
+  await test('the little crabs leave the crab, form the man for 5 seconds and come home', () => {
+    const N = require('../app/renderer/nano');
+    assert.ok(N.MAN.every((r) => r.length === N.MAN[0].length) && N.MAN.every((r) => r === [...r].reverse().join('')), 'a symmetric picture');
+    const from = { x: 88, y: 204, w: 144, h: 102 }; let seed = 3; const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (const [width, height] of [[320, 318], [320, 430], [384, 486]]) {
+      const { cell, parts } = N.plan({ width, height, from, top: 46, rng }); assert.ok(parts.length > 100 && cell >= 10, 'cell ' + cell);
+      const inside = (p) => p.x >= 0 && p.y >= 40 && p.x + cell <= width && p.y + cell <= height;
+      for (const p of parts) {
+        const a = N.at(p, 0); const b = N.at(p, N.GATHER + 1); const c = N.at(p, N.GATHER + N.HOLD - 1); const d = N.at(p, N.TOTAL);
+        assert.ok(a.x >= from.x && a.x <= from.x + from.w && a.y >= from.y && a.y <= from.y + from.h, 'starts inside the crab');
+        assert.deepStrictEqual([b.x, b.y, c.x, c.y], [p.x1, p.y1, p.x1, p.y1]); assert.ok(inside(b), 'the man fits the window');
+        assert.deepStrictEqual([d.x, d.y], [a.x, a.y], 'comes back');
+      }
+    }
+    assert.strictEqual(N.HOLD, 5000); assert.deepStrictEqual([0, N.GATHER, N.GATHER + 4999, N.GATHER + 5000, N.TOTAL].map(N.phase), ['break', 'pose', 'pose', 'back', 'done']);
+    assert.strictEqual(N.WORDS, 'NANOMACHINES SON!');
+  });
+  await test('only the YouTube song in a browser counts, and only a yes leaves the watcher, never the title', () => {
+    const src = fs.readFileSync(path.join(ROOT, 'app', 'core', 'ps', 'watch.ps1'), 'utf8');
+    const song = new RegExp(/\$songRx = '(.*)'/.exec(src)[1], 'i'); const browsers = new RegExp(/\$browsers = '(.*)'/.exec(src)[1], 'i');
+    for (const t of ['Metal Gear Rising: Revengeance OST - It Has To Be This Way Extended - YouTube - Google Chrome', '(3) IT HAS TO BE THIS WAY (lyrics) - YouTube \u2014 Mozilla Firefox', 'It Has to Be This Way - YouTube Music']) assert.ok(song.test(t), t);
+    for (const t of ['It Has To Be This Way - lyrics site - Google Chrome', 'YouTube - Google Chrome', 'Rules of Nature - YouTube', 'YouTube trick: it has to be done this way']) assert.ok(!song.test(t), 'must not match: ' + t);
+    assert.ok(['chrome', 'msedge', 'firefox', 'browser', 'opera'].every((p) => browsers.test(p)) && !['code', 'claude', 'telegram'].some((p) => browsers.test(p)));
+    assert.ok(src.includes("$env:PET_EGG -eq '1'"), 'switch'); assert.ok(src.includes("Emit @{ k = 'song' }"), 'a bare signal');
+    assert.strictEqual((src.match(/\$title/g) || []).length, 2, 'the title is read once and compared once');
+    assert.strictEqual(new (require('../app/core/config').Config)(fs.mkdtempSync(path.join(tmp, 'egg-'))).get('egg'), true);
+  });
+
+  await test('one signal per opening: popups and short tab switches do not repeat it', () => {
+    if (process.platform !== 'win32') return;
+    const src = fs.readFileSync(path.join(ROOT, 'app', 'core', 'ps', 'watch.ps1'), 'utf8').replace(/\r\n/g, '\n');
+    const song = 'It Has To Be This Way - YouTube'; const other = 'Cats - YouTube';
+    const steps = [[other, 0], [song, 1], ['', 2], [song, 3], [other, 20], [song, 25], [other, 60], [song, 61]];      // [title, second]
+    const script = [/\$songRx = '.*'/.exec(src)[0], '$songOn = $false; $songAt = [DateTime]::MinValue', /function Test-Song[\s\S]*?\n\}/.exec(src)[0], '$t0 = Get-Date',
+      ...steps.map(([t, sec]) => "[int](Test-Song '" + t + "' $t0.AddSeconds(" + sec + '))')].join('\n');
+    const out = require('child_process').execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(script, 'utf16le').toString('base64')], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    assert.deepStrictEqual(out.trim().split(/\s+/).join(''), '01000001');
+  });
+
   console.log('config');
   await test('new reminder / meme / friend frequencies; a saved copy of an old default is upgraded once, a user value is kept', () => {
     const dir = fs.mkdtempSync(path.join(tmp, 'cfg-'));
